@@ -1,8 +1,8 @@
 'use strict';
 // Only public, read-only assets are eligible. The phrase book never leaves local storage.
-const prefix='paper4-public-', cacheName=prefix+'ideas2';
+const prefix='paper4-public-', cacheName=prefix+'ideas3';
 const base=self.registration.scope;
-const assets=['./','style.css?v=ideas2','bank.js?v=ideas2','app.js?v=ideas2','lessons.js','expressions.js','answers.js','workshop.js?v=ideas2','reports.js','notes.js','mark.svg','harbour.svg','site.webmanifest','app-192.png','app-512.png'];
+const assets=['./','style.css?v=ideas3','bank.js?v=ideas3','app.js?v=ideas3','lessons.js','expressions.js','answers.js','translations.js?v=ideas3','workshop.js?v=ideas3','reports.js','notes.js','mark.svg','harbour.svg','site.webmanifest','app-192.png','app-512.png'];
 const files=new Set(assets.map(path=>new URL(path,base).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);

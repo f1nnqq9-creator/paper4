@@ -444,3 +444,13 @@ footer.wrap{font-size:11px;gap:14px;margin-top:42px;flex-wrap:wrap}.trail{font-s
  .irGuide{padding:14px}.spoken>div{gap:9px}.spoken span{font-size:16px}
  .mapPrompt details>div{padding-left:0}
 }
+.partAHead{margin-bottom:14px}
+.partAHead h2{margin:0}
+.zh-line{font:400 15px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang HK","Microsoft JhengHei",Arial,sans-serif;color:var(--muted);margin:-6px 0 18px;padding-left:12px;border-left:2px solid var(--edge)}
+.zh-line p{margin:0}
+.zh-line .zh-caption{font-size:13px;color:var(--faint)}
+.zh-line .zh-bullet{position:relative;padding-left:16px}
+.zh-line .zh-bullet::before{content:'•';position:absolute;left:2px;color:var(--faint)}
+.zh-line table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.zh-line th,.zh-line td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.zh-line th{background:var(--tint);color:var(--ink2);font-weight:600}

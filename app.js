@@ -169,14 +169,14 @@ function jumpToPart(id){
 function aboutPage(){
  main.innerHTML=banner('資料來源與使用說明','HKDSE English Language · Paper 4 Speaking','ABOUT')+
  `<div class="reading copy"><h2>試題範圍</h2><p>2012 至 2019 年及 2023 至 2026 年共 ${total-3} 套，另有 2012 PP 三套練習卷。根據所提供的考評報告，2020 至 2022 年口試取消。</p>
- <p>所有英文題文以所附 Markdown 為準，保留原有用字、圖說及缺字註記，略去掃描定位標記。沒有附上圖片。2024 年 1.2 及 7.3 有原檔註解。2025 年 1.3、4.3 及 7.1 部分原文被遮擋或有缺字，閱讀版按上下文補足四處，補寫部分加上虛線。這些補文並非核實原文，原檔維持不變。</p>
+ <p>所有英文題文以所附 Markdown 為準，保留原有用字、圖說及缺字註記，略去掃描定位標記。沒有附上圖片。2024 年 1.2 及 7.3 有原檔註解。2025 年 1.3、4.3 及 7.1 部分原文被遮擋或有缺字，閱讀版按上下文補足四處，補寫部分加上虛線。這些補文並非核實原文，原檔維持不變。Part A 題目頁另設「中文逐行對照」按鍵，可一鍵顯示或隱藏對應的繁體中文翻譯；13 份中文版 Markdown 亦收錄於倉庫的 <code>zh-md/</code> 資料夾。</p>
  <h2>怎樣練習</h2><p>可搜尋英文材料、個人回應題、中文主題詞或「2026 1.1」。隨機抽題只會從目前的篩選結果中抽取。每套試題歸入一個主題和一個子題，題型按主要討論任務歸類。分類練習的橫條以收錄最多的類別為基準。</p>
  <p>先用 10 分鐘閱讀材料和記關鍵字，再進行 8 分鐘小組討論（三人組用 6 分鐘）。在 Part B 可隨機抽一道問題，練習最多一分鐘的個人回應。可在「練習提示」查看建議；選取個人回應題會顯示相應的練習框架。時間分段僅供練習參考。</p>
  <p>在「練習提示」打開思路圖，依次審題、提出觀點、回應追問和試講。示範句可以改寫後存進<a href="#studio" class="link">武器庫</a>。按口試場景選句型，按題目找詞彙，或到<a class="link" href="#studio/library">素材庫</a>搜尋完整分類。在「我的句庫」列印或另存 PDF。下載備份可將句庫帶到另一部裝置或另一個網址，匯入時會合併相同內容。</p>
  <p>可從瀏覽器將本站加到主畫面。首次連線並完成快取後，可離線使用題庫、武器庫及考評報告。原始檔案和外部連結仍需網絡。</p>
  <p>個人句庫、收藏、待複習及已練習標記只會保存在目前瀏覽器。清除網站資料或使用私人瀏覽可能令紀錄消失。</p>
  <h2>資料與編輯</h2><p>本站為獨立練習工具，與考評局沒有隸屬關係。考評報告英文原文按年從掃描本轉錄，保留發音和語法錯誤示例。個別字詞和符號可能有辨識誤差。中文摘要供快速查閱。「本題例子」只採用報告有明確對應題號的內容。分類、中文檢索詞、練習提示與英文示例由本站編寫，並非官方評分準則或標準答案。原題及報告權利歸各自權利人所有。</p>
- <div class="chips">${years.map(y=>`<a href="${y}.md">${displayYear(y)}</a>`).join('')}<a href="#notes">考評報告</a></div><p><a class="link" href="https://github.com/f1nnqq9-creator/paper4">GitHub 原始檔案 ${ic('arrow',16)}</a></p></div>`;
+ <p>英文原文：${years.map(y=>`<a class="link" href="${y}.md">${displayYear(y)}</a>`).join(' · ')}</p><p>中文對照：${years.map(y=>`<a class="link" href="zh-md/${y}.md">${displayYear(y)}</a>`).join(' · ')}</p><div class="chips"><a href="#notes">考評報告</a></div><p><a class="link" href="https://github.com/f1nnqq9-creator/paper4">GitHub 原始檔案 ${ic('arrow',16)}</a></p></div>`;
 }
 const stages={prep:['準備',600],four:['四人討論',480],three:['三人討論',360],ir:['個人回應',60]};
 function newClock(mode){
@@ -220,12 +220,24 @@ function model(question){
  const [,kind,...steps]=IR.find(([re])=>re.test(strip(question)));
  return `<div class="model"><h4>${kind}題 · 60 秒練習建議</h4>${steps.map((v,i)=>`<p><b>${['0–10s','10–45s','45–60s'][i]}</b>${v}</p>`).join('')}</div>`;
 }
+let showZh=false;
+function bilingualPartA(q){
+ const aHtml=q.reading||q.a, pHtml=q.p;
+ if(!showZh||typeof ZH_TRANS==='undefined'||!ZH_TRANS[q.id])return `${aHtml}<section class="prompt">${pHtml}</section>`;
+ const zh=ZH_TRANS[q.id], re=/<p[^>]*>[\s\S]*?<\/p>|<table[^>]*>[\s\S]*?<\/table>/g;
+ const aBlocks=aHtml.match(re)||[], pBlocks=pHtml.match(re)||[];
+ if(aBlocks.length+pBlocks.length!==zh.length)return `${aHtml}<section class="prompt">${pHtml}</section>`;
+ let i=0;
+ const interleave=blocks=>blocks.map(b=>`${b}<div class="zh-line" lang="zh-HK">${zh[i++]}</div>`).join('\n');
+ return `${interleave(aBlocks)}<section class="prompt">${interleave(pBlocks)}</section>`;
+}
 function renderTab(){
  const q=current,t=topics[q.topic], [kind,tip,line]=TASKS[q.task];
  $$('[data-tab]').forEach(b=>b.classList.toggle('chosen',activeTab===b.dataset.tab));
  const next=`<button data-tab="b" class="link next">Part B 個人回應 ${ic('arrow',17)}</button>`;
  if(activeTab==='a'){
- $('#article').innerHTML=`<div class="papertext" lang="en"><h2>${q.partA}</h2>${q.reading?'<p class="edited" lang="zh-HK">原稿有缺字，帶虛線的文字為推補內容。</p>':''}${q.reading||q.a}<section class="prompt">${q.p}</section></div><div class="partHead"><button data-open-guide class="link next">本題拆解 · 思路圖 ${ic('map',17)}</button>${next}</div>`;
+ const hasZh=typeof ZH_TRANS!=='undefined'&&ZH_TRANS[q.id];
+ $('#article').innerHTML=`<div class="papertext" lang="en"><div class="partHead partAHead" lang="zh-HK"><h2>${q.partA}</h2>${hasZh?`<button class="soft" data-act="toggle-zh" aria-pressed="${showZh}">${ic('book',16)}${showZh?'隱藏中文對照':'中文逐行對照'}</button>`:''}</div>${q.reading?'<p class="edited" lang="zh-HK">原稿有缺字，帶虛線的文字為推補內容。</p>':''}${bilingualPartA(q)}</div><div class="partHead"><button data-open-guide class="link next">本題拆解 · 思路圖 ${ic('map',17)}</button>${next}</div>`;
  }else if(activeTab==='b'){
  $('#article').innerHTML=`<div class="partHead"><h2>${q.partB}</h2><button class="soft" data-act="draw">${ic('shuffle',16)}抽一題</button></div>
  ${selectedB<0?'<p class="muted hint">選一道題查看答題思路，或抽一題限時練習。</p>':''}
@@ -312,7 +324,8 @@ document.addEventListener('click',e=>{
  else if(d.act==='draw'){
   const ids=current.b.map((_,i)=>i).filter(i=>i!==selectedB);
   chooseIR(ids[Math.floor(Math.random()*ids.length)],true);
- }else if(d.act==='close')dialog.close();
+ }else if(d.act==='toggle-zh'){showZh=!showZh;renderTab()}
+ else if(d.act==='close')dialog.close();
  else if(d.act==='random'){
   const list=results();
   if(list.length)location.hash='q/'+list[Math.floor(Math.random()*list.length)].id;
