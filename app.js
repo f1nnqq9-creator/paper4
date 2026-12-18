@@ -3,6 +3,7 @@ const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const main = $('#main'), dialog = $('#picker');
 const paths = {
+ map:'M2 9h6v6H2zM16 3h6v6h-6zM16 15h6v6h-6zM8 12h4V6h4m-4 6v6h4',
  book:'M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15',
  case:'M4 7h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V9q0-2 2-2M8 7V4q0-1 1-1h6q1 0 1 1v3M2 12q10 4 20 0M12 13v3',
  cpu:'M6 5h12q1 0 1 1v12q0 1-1 1H6q-1 0-1-1V6q0-1 1-1M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
@@ -171,7 +172,9 @@ function aboutPage(){
  <p>所有英文題文以所附 Markdown 為準，保留原有用字、圖說及缺字註記，略去掃描定位標記。沒有附上圖片。2024 年 1.2 及 7.3 有原檔註解。2025 年 1.3、4.3 及 7.1 部分原文被遮擋或有缺字，閱讀版按上下文補足四處，補寫部分加上虛線。這些補文並非核實原文，原檔維持不變。</p>
  <h2>怎樣練習</h2><p>可搜尋英文材料、個人回應題、中文主題詞或「2026 1.1」。隨機抽題只會從目前的篩選結果中抽取。每套試題歸入一個主題和一個子題，題型按主要討論任務歸類。主題索引的橫條以收錄最多的類別為基準。</p>
  <p>先用 10 分鐘閱讀材料和記關鍵字，再進行 8 分鐘小組討論（三人組用 6 分鐘）。在 Part B 可隨機抽一道問題，練習最多一分鐘的個人回應。可在「練習提示」查看建議；選取個人回應題會顯示相應的練習框架。時間分段僅供練習參考。</p>
- <p>收藏、待複習及已練習標記只會保存在目前瀏覽器。清除網站資料或使用私人瀏覽可能令紀錄消失。</p>
+ <p>在「練習提示」打開思路圖，依次審題、提出觀點、回應追問和試講。示範句可以改寫後存進<a href="#studio" class="link">口說工房</a>。口說工房提供口試句型和主題搭配，並可在「我的句庫」列印或另存 PDF。下載備份可將句庫帶到另一部裝置或另一個網址，匯入時會合併相同內容。</p>
+ <p>可從瀏覽器將本站加到主畫面。首次連線並完成快取後，可離線使用題庫、工房及考評報告。原始檔案和外部連結仍需網絡。</p>
+ <p>個人句庫、收藏、待複習及已練習標記只會保存在目前瀏覽器。清除網站資料或使用私人瀏覽可能令紀錄消失。</p>
  <h2>資料與編輯</h2><p>本站為獨立練習工具，與考評局沒有隸屬關係。考評報告英文原文按年從掃描本轉錄，保留發音和語法錯誤示例。個別字詞和符號可能有辨識誤差。中文摘要供快速查閱。「本題例子」只採用報告有明確對應題號的內容。分類、中文檢索詞、練習提示與英文示例由本站編寫，並非官方評分準則或標準答案。原題及報告權利歸各自權利人所有。</p>
  <div class="chips">${years.map(y=>`<a href="${y}.md">${displayYear(y)}</a>`).join('')}<a href="#notes">考評報告</a></div><p><a class="link" href="https://github.com/f1nnqq9-creator/paper4">GitHub 原始檔案 ${ic('arrow',16)}</a></p></div>`;
 }
@@ -228,11 +231,7 @@ function renderTab(){
  <div class="ir">${q.b.map((b,i)=>`<div class="irq ${i===selectedB?'selected':''}"><button data-ir="${i}" aria-expanded="${i===selectedB}"><b>${i+1}.</b><span lang="en">${b}</span>${ic('down',16)}</button>${i===selectedB?model(b):''}</div>`).join('')}</div>`;
  }else{
  const other=(related[q.topic]||entries(topics).filter(([k,v])=>v.group===q.group&&k!==q.topic).map(([k])=>k).join(' ')).split(' ').slice(0,2);
- $('#article').innerHTML=`<div class="copy"><h2>從「${q.zh}」開始</h2><p>${t.tip}</p>
- <h3>本題接話練習</h3><blockquote lang="en">${esc(q.follow)}</blockquote>
- <h3>${kind}怎樣展開</h3><p>${tip}</p><blockquote lang="en">${line}</blockquote>
- <h3>同主題可用的說法</h3><p lang="en"><b>${t.phrase}</b></p><blockquote lang="en">${t.example}</blockquote>
- <p class="muted small">以上為練習建議，請按原題及同伴發言調整。</p>
+ $('#article').innerHTML=`<div class="copy">${studio.tips(q)}
  ${CITED[q.id]?`<div class="focus"><h3>考評報告 · 本題例子</h3><p>${CITED[q.id]}</p></div>`:''}
  ${REPORTS[q.year]?`<h2>${q.year} 考評報告 · 年度觀察</h2>${report(q.year)}${original(q.year)}`:'<p>2012 PP 為練習卷，所附報告沒有這套練習卷的評語。</p>'}
  <h3>延伸主題</h3><div class="chips">${other.map(k=>`<button data-browse="${k}">${topics[k].name}</button>`).join('')}</div>${next}</div>`;
@@ -280,6 +279,7 @@ function browse(options){
  if(location.hash==='#bank')route();else location.hash='bank';
 }
 document.addEventListener('change',e=>{
+ if(e.target.closest('#workbox'))return;
  const {name,value}=e.target;
  if(name==='reportYear'){location.hash='report/'+value;return}
  if(name==='jump'){if(value)jumpToPart(value);e.target.value='';return}
@@ -328,15 +328,17 @@ document.addEventListener('keydown',e=>{
  }
 });
 history.scrollRestoration='manual';
+let returnQuestion=null;
 function route(){
- const [dest,id]=location.hash.slice(1).split('/');
+ studio.close();
+ const [dest,id,sub]=location.hash.slice(1).split('/');
  if(dialog.open)dialog.close();
  const old=page;
  if(old==='notes'){
   reportScroll=scrollY;
   expandedYears=$$('details[open]').map(el=>el.dataset.examples);
  }
- page=['q','report','topics','notes','practice','about'].includes(dest)?dest:'bank';
+ page=['q','studio','report','topics','notes','practice','about'].includes(dest)?dest:'bank';
  if(page==='report'&&!reportYears.includes(id))page='notes';
  const q=page==='q'&&all.find(q=>q.id===id);
  if(page==='q'&&!q)page='bank';
@@ -344,11 +346,22 @@ function route(){
  else if(old==='notes'&&page==='q')source='notes';
  if(page==='q'&&!old)source='bank';
  let y=0;
+ if(['studio','report'].includes(page)){
+  if(old==='q')returnQuestion={id:current.id,tab:activeTab,b:selectedB,y:scrollY,clock};
+  else if(old!=='studio'&&old!=='report')returnQuestion=null;
+ }
  current=null;clock=null;
- if(q)detail(q);
+ if(q){
+  detail(q);
+  if((old==='studio'||old==='report')&&returnQuestion?.id===q.id){
+   activeTab=returnQuestion.tab;selectedB=returnQuestion.b;clock=returnQuestion.clock;
+   tick();renderClock();renderTab();y=returnQuestion.y;
+  }
+ }
  else if(page==='topics')topicsPage();
  else if(page==='notes'){notesPage();if(old==='report'||old==='q'&&source==='notes')y=reportScroll}
  else if(page==='report')reader(id);
+ else if(page==='studio')studio.pageView(id,sub);
  else if(page==='about')aboutPage();
  else{
   if(page!==lastList)f={...defaults(),status:page==='practice'?'save':''};
@@ -356,10 +369,19 @@ function route(){
   lastList=page;
   bank(page==='practice');
  }
+ if(returnQuestion&&['report','studio'].includes(page)){
+  const ref=all.find(it=>it.id===returnQuestion.id);
+  main.insertAdjacentHTML('afterbegin',`<div class="trail"><a href="#q/${ref.id}">${ic('back',16)}返回 ${displayYear(ref.year)} · ${ref.no}　${esc(ref.zh)}</a></div>`);
+ }
  document.title=(q?displayYear(q.year)+' '+q.no+' '+q.title:$('h1').textContent)+' · Paper 4';
  $$('header a:not(.logo)').forEach(el=>el.classList.toggle('active',el.hash==='#'+(q?source:page==='report'?'notes':page)));
  window.scrollTo(0,y);
 }
+studio.restore();
 window.addEventListener('hashchange',route);
 route();
 
+
+if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}

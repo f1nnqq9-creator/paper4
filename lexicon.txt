@@ -1,0 +1,126 @@
+ed|照顧不同學習需要|Small groups help teachers cater for different learning needs.
+ed|learn at your own pace|按自己的進度學習|With recorded lessons, you can learn at your own pace.
+ed|put theory into practice|實踐所學理論|Running a stall lets us put theory into practice.
+ex|為……破例|We could make an exception for students with long journeys.
+ex|apply the same standard|採用同一標準|Can we apply the same standard to both classes?
+ex|take attendance|點名|It takes five minutes to take attendance in a large class.
+st|記住所學|Short quizzes help me retain information.
+st|sum up the main points|概括要點|Can you sum up the main points without your notes?
+st|lose track of time|忘記時間|I lose track of time when I study online.
+lg|把意思說清楚|A simple example can get the message across.
+lg|pick up a language|自然學會一種語言|It's easier to pick up a language when you use it at lunch.
+lg|read the room|察覺現場氣氛|A speaker needs to read the room and slow down if people look lost.
+rd|養成閱讀習慣|A short story a day helped me get into the habit of reading.
+rd|see things from a different perspective|換個角度看事情|Reading her diary helped me see things from a different perspective.
+rd|keep readers hooked|令讀者追看下去|Each chapter ends with a question to keep readers hooked.
+cl|讓更多同學參與|A free trial might get more students involved.
+cl|run a workshop|舉辦工作坊|Could older students run a workshop for beginners?
+cl|turn up for practice|出席練習|Will new members turn up for practice during exam week?
+ca|在了解情況後作選擇|Talking to graduates helped me make an informed choice.
+ca|keep my options open|保留選擇餘地|I'd like to keep my options open until I've tried both courses.
+ca|job prospects|就業前景|I'd consider job prospects alongside my interest in the subject.
+jo|取得實際工作經驗|A summer placement would help me gain hands-on experience.
+jo|work flexible hours|彈性上班|I need to work flexible hours during the school term.
+jo|cover travel expenses|支付交通開支|Does the internship allowance cover travel expenses?
+wk|公平的工作環境|Clear pay scales can help create a fair working environment.
+wk|share the workload|分擔工作|Could two part-time staff share the workload?
+wk|a steady income|穩定收入|Freelancers may find it hard to earn a steady income.
+go|適應新環境|A local mentor could help me adjust to a new environment.
+go|the cost of living|生活成本|I'd compare the cost of living in both cities.
+go|build a support network|建立支援網絡|Joining a club could help newcomers build a support network.
+so|感到融入群體的壓力|Some users feel pressure to fit in when everyone posts holiday photos.
+so|seek approval|尋求認同|It's easy to seek approval from strangers online.
+so|reach a wider audience|接觸更廣泛的受眾|Short clips could help the charity reach a wider audience.
+pr|核實來源|I'd verify the source before sharing that story.
+pr|get someone's permission|取得某人的同意|I'd get my friend's permission before posting the picture.
+pr|a misleading headline|誤導性的標題|A misleading headline can change how we read the story.
+dv|過度依賴|We rely too heavily on our phones for directions.
+dv|switch off notifications|關掉通知|I switch off notifications when I revise.
+dv|hold someone's attention|吸引某人的注意力|An app needs more than bright colours to hold my attention.
+ai|處理例行工作|A machine could handle routine tasks at the counter.
+ai|deal with unexpected situations|應付突發情況|Can the robot deal with unexpected situations?
+ai|human judgement|人的判斷|A complaint like that still calls for human judgement.
+sp|證明開支值得|Would the results justify the cost of the mission?
+sp|gather evidence|搜集證據|We need to gather evidence before drawing a conclusion.
+sp|fund research|資助研究|Could ticket sales help fund research?
+fa|訂立清晰界線|Families could set clear boundaries for phone use at dinner.
+fa|earn someone's trust|贏得某人的信任|Keeping my promises helped me earn my parents' trust.
+fa|have a say in|有權參與決定|Children should have a say in how they spend their weekends.
+pe|應對同輩壓力|A supportive friend can help you cope with peer pressure.
+pe|stand up for yourself|維護自己的立場|You can stand up for yourself without insulting anyone.
+pe|learn from a setback|從挫折中學習|How can a coach help a young player learn from a setback?
+id|挑戰刻板印象|A diverse cast can challenge a stereotype.
+id|feel self-conscious about|對……感到不自在|Filters can make people feel self-conscious about their appearance.
+id|express individuality|表達個性|Some students use fashion to express individuality.
+mh|暫時放下|A walk helps me take a break from revision.
+mh|feel overwhelmed|感到應接不暇|I feel overwhelmed when three deadlines fall on the same day.
+mh|reach out to someone|主動聯絡某人|I'd reach out to a classmate who had missed a week of school.
+hl|堅持固定作息|It's harder to stick to a routine during holidays.
+hl|wind down|放鬆下來|I read for a few minutes to wind down before bed.
+hl|get enough rest|有足夠休息|Can students get enough rest with such an early start?
+ft|減低受傷風險|What could organisers do to lower the risk of injury?
+ft|build up stamina|鍛鍊耐力|Our coach gives us time to build up stamina.
+ft|a sense of belonging|歸屬感|Even helping the team off the field gave me a sense of belonging.
+fd|物有所值|A set lunch can be good value for money.
+fd|an acquired taste|需要慢慢習慣的口味|Strong tea can be an acquired taste.
+fd|bring back memories|勾起回憶|Even the smell can bring back memories of home.
+nt|作出較健康的選擇|Clear menus could help students make healthier choices.
+nt|a balanced diet|均衡飲食|What makes it hard for busy families to have a balanced diet?
+nt|portion size|每份食物的分量|I'd check the portion size before comparing prices.
+fi|按預算生活|Planning meals helps me live within a budget.
+fi|set money aside|預留金錢|I set money aside for travel at the start of each month.
+fi|an impulse purchase|一時衝動買下的東西|A countdown on screen can trigger an impulse purchase.
+sh|建立顧客忠誠度|Free repairs can build customer loyalty.
+sh|shop around|貨比三家|I'd shop around before buying a second-hand bag.
+sh|a refund policy|退款政策|Does the online store have a clear refund policy?
+bu|滿足市場需要|Late deliveries could meet a need in the market.
+bu|break even|收支平衡|How many cups must we sell to break even?
+bu|test the demand for|試探對……的需求|A weekend stall could test the demand for our snacks.
+mv|吸引更多不同觀眾|Subtitles help films appeal to a wider audience.
+mv|relate to a character|對角色有共鳴|I find it easier to relate to a character who makes mistakes.
+mv|watch on demand|自選時間觀看|Students with evening classes prefer to watch on demand.
+mu|帶動觀眾投入|How could we engage the audience during the first song?
+mu|a live performance|現場演出|A live performance feels different every night.
+mu|keep the noise down|降低聲量|Could we keep the noise down after nine?
+ar|令構思成真|A quick sketch can bring an idea to life.
+ar|capture a moment|捕捉一刻|A photo can capture a moment we might otherwise forget.
+ar|tell a story through|透過……說故事|We could tell a story through a series of street portraits.
+gm|成就感|Solving a puzzle gives me a sense of achievement.
+gm|work towards a common goal|朝共同目標努力|Players have to work towards a common goal.
+gm|appeal to different age groups|吸引不同年齡層|Simple rules help games appeal to different age groups.
+cu|延續傳統|Sharing recipes can keep a tradition alive.
+cu|pass down a skill|傳承技藝|A demonstration is one way to pass down a skill.
+cu|a sense of identity|身份認同|Familiar songs give people a sense of identity.
+ce|樹立榜樣|How can athletes set an example off the field?
+ce|live up to expectations|達到期望|Young performers may struggle to live up to expectations.
+ce|be in the public eye|受公眾注目|Would you want to be in the public eye at that age?
+hs|善用空間|Folding tables let us make better use of space.
+hs|preserve local character|保留地區特色|Keeping small shops would help preserve local character.
+hs|affordable housing|可負擔的房屋|Would the project provide affordable housing for existing residents?
+tr|紓緩交通擠塞|Could a new bus lane ease traffic congestion?
+tr|cut journey times|縮短車程|A direct route would cut journey times for commuters.
+tr|within walking distance|步行可達|Most shops are within walking distance of the station.
+to|吸引遊客|A film trail could attract visitors to the district.
+to|off the beaten track|遠離熱門旅遊路線|We could show visitors a market off the beaten track.
+to|cope with crowds|應付人潮|Can these narrow streets cope with crowds at weekends?
+ou|踏出舒適圈|Staying with a host family helped me step outside my comfort zone.
+ou|broaden my horizons|擴闊眼界|Meeting students from another school could broaden my horizons.
+ou|a backup plan|後備方案|We'll need a backup plan if the ferry is cancelled.
+eq|有同等機會使用|Do all students have equal access to study space?
+eq|make ends meet|應付日常開支|Even with two jobs, some families struggle to make ends meet.
+eq|remove a barrier|消除障礙|Free transport would remove a barrier to participation.
+ru|公平執行規則|We need clear guidelines to enforce a rule fairly.
+ru|a last resort|最後手段|I'd use a ban only as a last resort.
+ru|put others at risk|令他人身陷險境|A careless decision could put others at risk.
+vo|帶來長遠改變|Regular visits could make a lasting difference.
+vo|give back to the community|回饋社區|Coaching a local team is one way to give back to the community.
+vo|commit to a regular shift|承諾固定當值|Can volunteers commit to a regular shift during exams?
+an|保障動物福利|How could the tour operator protect animal welfare?
+an|disturb wildlife|滋擾野生動物|Getting too close for photos can disturb wildlife.
+an|a natural habitat|天然棲息地|A small enclosure can't recreate a natural habitat.
+gr|減少浪費|Taking orders in advance could cut down on waste.
+gr|give something a second life|讓舊物重獲用途|A repair workshop could give these toys a second life.
+gr|single-use packaging|即棄包裝|Could customers bring boxes to replace single-use packaging?
+na|讓人更親近大自然|A school garden can bring people closer to nature.
+na|grow our own produce|自己種植農作物|We could grow our own produce on the roof.
+na|take turns looking after|輪流照顧|Our classes could take turns looking after the plants.

@@ -161,6 +161,37 @@ def build_reports():
     (root/'reports.js').write_text('const FULL_REPORTS = '+json.dumps(reports, ensure_ascii=False)+';\n', encoding='utf-8')
 
 
+def build_workshop():
+    bank = json.loads(read('bank.js').split(' = ', 1)[1].strip()[:-1])
+    topics = bank['topics']
+    questions = {q['id']:q for q in bank['questions']}
+    guides, cards = {}, []
+    for line in read('guides.txt').splitlines():
+        key, label, idea, example = line.split('|')
+        assert key not in guides and label == questions[key]['zh'] and idea and example, key
+        guides[key] = [idea, example]
+    assert guides.keys() == questions.keys()
+    for line in read('patterns.txt').splitlines():
+        scene, hint, template, *fills = line.split('|')
+        assert len(fills) == template.count('...') > 0 and all(fills)
+        cards.append(dict(kind='line', scene=scene, note=hint, text=template.replace('...', '…'), fills=fills))
+    counts = collections.Counter()
+    for line in read('lexicon.txt').splitlines():
+        key, *parts = line.split('|')
+        if len(parts) == 2:
+            parts.insert(0, topics[key]['phrase'])
+        phrase, meaning, example = parts
+        assert key in topics and phrase and meaning and example
+        cards.append(dict(kind='word', topic=key, text=phrase, note=meaning, example=example))
+        counts[key] += 1
+    assert set(counts)==set(topics) and min(counts.values()) >= 3
+    assert len({card['text'] for card in cards}) == len(cards)
+    data = dict(guides=guides, cards=cards)
+    (root/'lessons.js').write_text('const LESSONS = '+json.dumps(data, ensure_ascii=False)+';\n',encoding='utf-8')
+    print(len(guides), 'guides,', len(cards), 'practice cards')
+
+
 if __name__ == '__main__':
     build()
     build_reports()
+    build_workshop()
