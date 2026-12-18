@@ -131,5 +131,36 @@ def build():
     data = dict(groups=groups, topics=topics, questions=questions, intros=intros)
     (root/'bank.js').write_text('const BANK = '+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
 
+def build_reports():
+    reports = {}
+    pages = ['180–183','180–183','182–186','179–183','174–176','180–183',
+             '179–182','183–186','130–131','125–126','130–132','177–181',
+             '180–184','180–184','179–182']
+    for year, printed in enumerate(pages, 2012):
+        text = read(f'report-{year}.md').strip().split('\n\n', 1)[1]
+        body, headings = [], []
+        for block in text.split('\n\n'):
+            heading = re.fullmatch(r'(#{2,4}) (.+)', block)
+            if heading:
+                level = len(heading[1])
+                title = heading[2]
+                body.append(f'<h{level} id="part-{len(headings)}" tabindex="-1">{inline(title)}</h{level}>')
+                headings.append([level, title])
+            elif block.startswith('|'):
+                table = markup(block).replace('&lt;u&gt;', '<u>').replace('&lt;/u&gt;', '</u>')
+                body.append(table.replace('<td>', '<td><span>').replace('</td>', '</span></td>').replace('<br>', '</span><span>'))
+            else:
+                body.append(markup(block))
+        rendered = '\n'.join(body)
+        raw = re.sub(r'(?m)^#{2,4} |</?u>', '', text)
+        assert comparable(raw) == comparable(Words(rendered).data), year
+        assert rendered.count('<table>') == (2 if 2013 <= year <= 2015 else 0)
+        assert 'School-based Assessment' in text
+        assert ('## Paper 4' in text) == (year not in (2020, 2021, 2022))
+        reports[year] = dict(pages=printed, headings=headings, body=rendered)
+    (root/'reports.js').write_text('const FULL_REPORTS = '+json.dumps(reports, ensure_ascii=False)+';\n', encoding='utf-8')
+
+
 if __name__ == '__main__':
     build()
+    build_reports()

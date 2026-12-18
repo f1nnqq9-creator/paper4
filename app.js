@@ -132,14 +132,38 @@ function report(year){
  const [a,b]=REPORTS[year];
  return `<div class="note"><h4>Part A <span>小組討論</span></h4><p>${a}</p><h4>Part B <span>個人回應</span></h4><p>${b}</p></div>`;
 }
+const reportYears=Object.keys(FULL_REPORTS).reverse();
+let reportScroll=0, expandedYears=[];
+function original(year){
+ return `<a class="original soft" href="#report/${year}" aria-label="${year} 年考評報告原文">${ic('book',16)}原文</a>`;
+}
 function notesPage(){
- main.innerHTML=banner('考評筆記','按年整理 Paper 4 考評報告，查看考生常見問題及具體例子。','EXAMINERS’ REPORTS')+
- `<div class="reading">${Object.keys(REPORTS).reverse().map(year=>{
+ main.innerHTML=banner('考評報告','按年份閱讀英文原文，或先看小組討論和個人回應的中文摘要。','EXAMINERS’ REPORTS')+
+ `<div class="reading annual">${reportYears.map(year=>{
  const linked=all.filter(q=>q.year===year&&CITED[q.id]);
- return `<details ${year==='2026'?'open':''}><summary>${year}<span>${linked.length?linked.length+' 個試題例子':''}${ic('down',18)}</span></summary>
- ${report(year)}${linked.map(q=>`<div class="cite"><a class="link" href="#q/${q.id}">${q.no}　${esc(q.title)} ${ic('arrow',15)}</a><p>${CITED[q.id]}</p></div>`).join('')}
- <button class="link" data-year="${year}">練習 ${year} 年試題 ${ic('arrow',16)}</button></details>`}).join('')}
- <p class="muted">根據所提供的考評報告節錄整理。2020 至 2022 年口試取消，所附報告只有校本評核內容。</p><a class="link" href="考评报告.md">查看報告原文</a></div>`;
+ return `<section class="yearrow"><div><h2>${year}</h2>${original(year)}</div>
+ <div>${REPORTS[year]?report(year):'<h3>校本評核 SBA</h3><p>本年公開口試取消，報告只收錄校本評核的個人短講、小組互動及建議。</p>'}
+ ${linked.length?`<details data-examples="${year}" ${expandedYears.includes(year)?'open':''}><summary>${linked.length} 個試題例子 ${ic('down',16)}</summary>${linked.map(q=>`<div class="cite"><a class="link" href="#q/${q.id}">${q.no}　${esc(q.title)} ${ic('arrow',15)}</a><p>${CITED[q.id]}</p></div>`).join('')}</details>`:''}
+ ${REPORTS[year]?`<button class="link" data-year="${year}">練習 ${year} 年試題 ${ic('arrow',16)}</button>`:''}</div></section>`}).join('')}</div>`;
+}
+function reader(year){
+ const {headings,body,pages}=FULL_REPORTS[year];
+ const label=title=>title.startsWith('School-based')?'SBA · 校本評核':title==='Paper 4'?'Paper 4 · 口試':esc(title);
+ const back=`<a href="#notes">${ic('back',16)}考評報告</a>`;
+ main.innerHTML=`<div class="trail">${back}<label>年份 <select name="reportYear">${reportYears.map(y=>`<option ${y===year?'selected':''}>${y}</option>`).join('')}</select></label></div>
+ <div class="readerTitle"><div class="eyebrow">HKDSE ENGLISH LANGUAGE</div><h1>${year} 考評報告</h1>
+ <div class="desc">${REPORTS[year]?'Paper 4 口試及校本評核':'本年口試取消，僅收錄校本評核'} · 原報告第 ${pages} 頁</div></div>
+ <div class="reader"><aside aria-label="報告目錄">
+ <div class="outline">${headings.map(([level,title],i)=>`<button class="level${level}" data-jump="${i}">${label(title)}</button>`).join('')}
+ <a class="link" href="#notes">${ic('back',15)}返回年度列表</a></div>
+ <div class="compactNav">${back}<select aria-label="跳至章節" name="jump"><option value="">跳至章節</option>${headings.map(([level,title],i)=>`<option value="${i}">${level===2?'':'　'}${label(title)}</option>`).join('')}</select></div></aside>
+ <article lang="en">${body}
+ <div class="readerEnd" lang="zh-HK"><p>本文由掃描版轉錄及排版，保留報告所列的錯誤示例。個別字詞及符號可能有辨識誤差。</p>
+ <div class="trail">${back}${REPORTS[year]?`<button class="link" data-year="${year}">練習 ${year} 年試題 ${ic('arrow',16)}</button>`:''}</div></div></article></div>`;
+}
+function jumpToPart(id){
+ const target=document.getElementById('part-'+id);
+ if(target){target.focus({preventScroll:true});target.scrollIntoView()}
 }
 function aboutPage(){
  main.innerHTML=banner('資料來源與使用說明','HKDSE English Language · Paper 4 Speaking','ABOUT')+
@@ -148,8 +172,8 @@ function aboutPage(){
  <h2>怎樣練習</h2><p>可搜尋英文材料、個人回應題、中文主題詞或「2026 1.1」。隨機抽題只會從目前的篩選結果中抽取。每套試題歸入一個主題和一個子題，題型按主要討論任務歸類。主題索引的橫條以收錄最多的類別為基準。</p>
  <p>先用 10 分鐘閱讀材料和記關鍵字，再進行 8 分鐘小組討論（三人組用 6 分鐘）。在 Part B 可隨機抽一道問題，練習最多一分鐘的個人回應。可在「練習提示」查看建議；選取個人回應題會顯示相應的練習框架。時間分段僅供練習參考。</p>
  <p>收藏、待複習及已練習標記只會保存在目前瀏覽器。清除網站資料或使用私人瀏覽可能令紀錄消失。</p>
- <h2>資料與編輯</h2><p>本站為獨立練習工具，與考評局沒有隸屬關係。考評筆記由所附報告節錄整理。「本題例子」只採用報告有明確對應題號的內容。分類、中文檢索詞、練習提示與英文示例由本站編寫，並非官方評分準則或標準答案。原題及報告權利歸各自權利人所有。</p>
- <div class="chips">${years.map(y=>`<a href="${y}.md">${displayYear(y)}</a>`).join('')}<a href="考评报告.md">考評報告</a></div><p><a class="link" href="https://github.com/f1nnqq9-creator/paper4">GitHub 原始檔案 ${ic('arrow',16)}</a></p></div>`;
+ <h2>資料與編輯</h2><p>本站為獨立練習工具，與考評局沒有隸屬關係。考評報告英文原文按年從掃描本轉錄，保留發音和語法錯誤示例。個別字詞和符號可能有辨識誤差。中文摘要供快速查閱。「本題例子」只採用報告有明確對應題號的內容。分類、中文檢索詞、練習提示與英文示例由本站編寫，並非官方評分準則或標準答案。原題及報告權利歸各自權利人所有。</p>
+ <div class="chips">${years.map(y=>`<a href="${y}.md">${displayYear(y)}</a>`).join('')}<a href="#notes">考評報告</a></div><p><a class="link" href="https://github.com/f1nnqq9-creator/paper4">GitHub 原始檔案 ${ic('arrow',16)}</a></p></div>`;
 }
 const stages={prep:['準備',600],four:['四人討論',480],three:['三人討論',360],ir:['個人回應',60]};
 function newClock(mode){
@@ -177,7 +201,7 @@ function renderClock(){
 function detail(q){
  current=q;activeTab='a';selectedB=-1;newClock('prep');
  const topic=topics[q.topic], s=state(q.id);
- main.innerHTML=`<div class="trail"><a href="#${source}">${ic('back',17)}返回${({practice:'我的練習',notes:'考評筆記',bank:'題庫'})[source]||'題庫'}</a>
+ main.innerHTML=`<div class="trail"><a href="#${source}">${ic('back',17)}返回${({practice:'我的練習',notes:'考評報告',bank:'題庫'})[source]||'題庫'}</a>
  <div class="actions">${entries(flags).map(([k,v])=>`<button data-id="${q.id}" data-toggle="${k}" aria-pressed="${!!s[k]}">${ic(k,17)}<span>${k==='save'?'收藏':v}</span></button>`).join('')}</div></div>
  <div class="titleblock"><div class="eyebrow">${displayYear(q.year)}　/　${q.no}</div><h1 lang="en">${esc(q.title)}</h1>
  <div class="desc">${q.zh}<i>·</i><button data-browse="${q.topic}">${topic.name}</button><i>·</i>${tasks[q.task]}</div></div>
@@ -210,7 +234,7 @@ function renderTab(){
  <h3>同主題可用的說法</h3><p lang="en"><b>${t.phrase}</b></p><blockquote lang="en">${t.example}</blockquote>
  <p class="muted small">以上為練習建議，請按原題及同伴發言調整。</p>
  ${CITED[q.id]?`<div class="focus"><h3>考評報告 · 本題例子</h3><p>${CITED[q.id]}</p></div>`:''}
- ${REPORTS[q.year]?`<h2>${q.year} 考評報告 · 年度觀察</h2>${report(q.year)}`:'<p>2012 PP 為練習卷，所附報告沒有這套練習卷的評語。</p>'}
+ ${REPORTS[q.year]?`<h2>${q.year} 考評報告 · 年度觀察</h2>${report(q.year)}${original(q.year)}`:'<p>2012 PP 為練習卷，所附報告沒有這套練習卷的評語。</p>'}
  <h3>延伸主題</h3><div class="chips">${other.map(k=>`<button data-browse="${k}">${topics[k].name}</button>`).join('')}</div>${next}</div>`;
  }
 }
@@ -257,6 +281,8 @@ function browse(options){
 }
 document.addEventListener('change',e=>{
  const {name,value}=e.target;
+ if(name==='reportYear'){location.hash='report/'+value;return}
+ if(name==='jump'){if(value)jumpToPart(value);e.target.value='';return}
  if(name==='mode'){newClock(value);renderClock();return}
  if(!(name in f))return;
  f[name]=value;f.page=1;
@@ -267,7 +293,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');
  if(!b)return;
  const d=b.dataset;
- if('browse' in d){
+ if('jump' in d)jumpToPart(d.jump);
+ else if('browse' in d){
   const k=d.browse;
   browse(topics[k]?{group:topics[k].group,topic:k}:{group:k});
  }else if('year'in d)browse({year:d.year});
@@ -305,7 +332,12 @@ function route(){
  const [dest,id]=location.hash.slice(1).split('/');
  if(dialog.open)dialog.close();
  const old=page;
- page=['q','topics','notes','practice','about'].includes(dest)?dest:'bank';
+ if(old==='notes'){
+  reportScroll=scrollY;
+  expandedYears=$$('details[open]').map(el=>el.dataset.examples);
+ }
+ page=['q','report','topics','notes','practice','about'].includes(dest)?dest:'bank';
+ if(page==='report'&&!reportYears.includes(id))page='notes';
  const q=page==='q'&&all.find(q=>q.id===id);
  if(page==='q'&&!q)page='bank';
  if((old==='bank'||old==='practice')&&page==='q'){source=old;listY=scrollY}
@@ -315,7 +347,8 @@ function route(){
  current=null;clock=null;
  if(q)detail(q);
  else if(page==='topics')topicsPage();
- else if(page==='notes')notesPage();
+ else if(page==='notes'){notesPage();if(old==='report'||old==='q'&&source==='notes')y=reportScroll}
+ else if(page==='report')reader(id);
  else if(page==='about')aboutPage();
  else{
   if(page!==lastList)f={...defaults(),status:page==='practice'?'save':''};
@@ -324,7 +357,7 @@ function route(){
   bank(page==='practice');
  }
  document.title=(q?displayYear(q.year)+' '+q.no+' '+q.title:$('h1').textContent)+' · Paper 4';
- $$('header a:not(.logo)').forEach(el=>el.classList.toggle('active',el.hash==='#'+(q?source:page)));
+ $$('header a:not(.logo)').forEach(el=>el.classList.toggle('active',el.hash==='#'+(q?source:page==='report'?'notes':page)));
  window.scrollTo(0,y);
 }
 window.addEventListener('hashchange',route);
