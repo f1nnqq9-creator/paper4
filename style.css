@@ -412,3 +412,35 @@ footer.wrap{font-size:11px;gap:14px;margin-top:42px;flex-wrap:wrap}.trail{font-s
 .mapPrompt details>div{padding:12px 3px 3px 20px;font-size:14px}
 .mapPrompt details p{margin-top:6px;font-size:16px;color:var(--blue)}
 #workbox.mind .dialogTop{position:sticky;top:-1px;z-index:1;background:var(--bg);box-shadow:0 -28px var(--bg)}
+
+/* Point, explanation, example and return */
+.sourceInfo,.disclose{display:block;color:var(--muted);font-size:13px;line-height:1.65;margin:10px 0}
+.ideas{list-style:none;margin:18px 0 25px;padding:0;counter-reset:ideas}
+.ideas li{position:relative;margin-left:12px;padding:0 0 18px 31px;counter-increment:ideas;line-height:1.6;font-size:16px}
+.ideas li:not(:last-child):after{content:"";position:absolute;top:21px;bottom:0;left:0;width:1px;background:var(--edge)}
+.ideas li:last-child{padding-bottom:0}
+.ideas li:before{content:counter(ideas,upper-alpha);position:absolute;top:1px;left:-11px;font:600 12px/22px system-ui;background:var(--pale);color:var(--blue);width:22px;border-radius:50%;text-align:center}
+.ideas strong,.ideas span{display:block}
+.ideas span{margin-top:4px;color:var(--ink2);font-size:15px}
+.irGuide{margin:0 0 18px;padding:20px;background:var(--tint);border-radius:12px}
+.irGuide h4{font-size:14px;font-weight:550;color:var(--muted)}
+.irGuide summary{font-size:15px;color:var(--blue);width:auto}
+.irGuide details{padding:15px 0 0}
+.irGuide .link{width:auto;padding:6px 0;gap:6px;align-items:center}
+.spoken{margin-top:14px}
+.spoken>div{display:flex;align-items:baseline;margin:9px 0;gap:15px}
+.spoken small{color:var(--blue);flex:none;font-size:13px}
+.spoken span{font-size:17px;color:var(--ink2);line-height:1.7}
+.mapPrompt details .ideas li{padding-left:22px}
+.mapPrompt .ideas{margin:4px 0 20px}
+.copy .moreGuide+.moreGuide{border-top:none}
+.workshop .rowInfo{overflow-wrap:anywhere}
+.workshop .rowInfo h3{font-size:17px}
+@media(max-width:560px){
+ .worktabs{display:grid;grid-template-columns:auto auto auto auto;gap:8px;position:relative}
+ .worktabs button.primary{position:absolute;right:0;bottom:100%;margin-bottom:9px}
+ .hero:has(+.workshop){padding-bottom:49px}
+ .worktabs a{text-align:center;font-size:14px}.worktabs small{display:none}
+ .irGuide{padding:14px}.spoken>div{gap:9px}.spoken span{font-size:16px}
+ .mapPrompt details>div{padding-left:0}
+}

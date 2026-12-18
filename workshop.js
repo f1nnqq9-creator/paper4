@@ -4,9 +4,15 @@ const studio=(()=>{
  const scenes=[...new Set(cards.map(c=>c.scene).filter(Boolean))];
  const box=document.getElementById('workbox');
  const picker=document.getElementById('importFile');
- const kinds={line:'口試句型',word:'主題詞彙',mine:'我的句庫'};
+ const kinds={line:'口試句型',word:'主題詞彙',library:'素材庫',mine:'我的句庫'};
  let saved=[], tab='line',scene='',group='',topic='',query='';
  let edit=null, mapStep=0, lastId='', noteDraft='';
+ let shelf='',section='',limit=24;
+ const extra=EXPRESSIONS.map(([shelf,section,text,note,alt])=>{
+  const topic=['常用搭配','話題詞彙'].includes(shelf)?Object.keys(BANK.topics).find(k=>BANK.topics[k].name===section):'';
+  return {kind:topic?'word':'line',text,scene:scenes.includes(section)?section:'',note:note||section,example:alt?'≈ '+alt:'',topic,shelf,section};
+ });
+ const asOpts=a=>[...new Set(a)].map(v=>[v,v]);
  const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
  const sample=c=>{let i=0;return c.fills?c.text.replace(/…/g,()=>c.fills[i++]):c.example||''};
  const fingerprint=c=>JSON.stringify([c.kind,c.text.trim(),c.topic||'',c.scene||'',c.note||'',c.example||'']);
@@ -31,12 +37,12 @@ const studio=(()=>{
  }
  const sceneOpts=()=>scenes.map(s=>[s,s]);
  const topicOpts=(g='')=>entries(topics).filter(([,v])=>!g||v.group===g).map(([k,v])=>[k,v.name]);
- const cat=c=>[c.scene,topics[c.topic]?.name].filter(Boolean).join(' · ')||'自訂';
+ const cat=c=>c.shelf?c.shelf+' · '+c.section:[c.scene,topics[c.topic]?.name].filter(Boolean).join(' · ')||'自訂';
  const words=k=>cards.filter(c=>c.topic===k);
  const tpl=s=>esc(s).replace(/\.\.\.|…/g,'<span class="slot">…</span>');
  const modalHead=t=>`<div class="dialogTop"><h2 id="boxTitle">${esc(t)}</h2><button class="iconbtn" data-w="close" aria-label="關閉" type="button">${ic('x',20)}</button></div>`;
  function row(c,own=false,compact=false){
-  const idx=own?c.id:cards.indexOf(c),isWord=c.kind==='word',example=sample(c);
+  const idx=own?c.id:c.shelf?'e'+extra.indexOf(c):cards.indexOf(c),isWord=c.kind==='word',example=sample(c);
   const has=!own&&saved.some(x=>fingerprint(x)===fingerprint({...c,example}));
   const data=`data-key="${idx}" data-own="${own?'1':''}"`;
   return `<section class="phrase ${compact?'mini':''}">
@@ -52,7 +58,7 @@ const studio=(()=>{
   tab=Object.hasOwn(kinds,mode)?mode:'line';
   topic=t&&Object.hasOwn(topics,t)?t:'';
   group=topic?topics[topic].group:'';
-  scene=query='';
+  shelf=section=scene=query='';limit=24;
   main.innerHTML=banner('口說工房','選一句，用自己的例子說一遍，再存入句庫。','SPEAKING WORKSHOP')+
   `<div class="workshop"><div class="worktabs">${entries(kinds).map(([id,v])=>`<a class="${tab===id?'chosen':''}" href="#studio/${id}">${v}${id==='mine'?` <small id="myCount">${saved.length}</small>`:''}</a>`).join('')}
   <button class="primary" data-w="new">${ic('plus',16)}新增</button></div>
@@ -64,13 +70,13 @@ const studio=(()=>{
   const dropdown=(id,items,val,title)=>`<label class="select"><select aria-label="${title}" name="${id}">${makeOpts(items,val,title)}</select>${ic('down',16)}</label>`;
   $('#workFilters').innerHTML=`<div class="workFilter">
   <label class="search">${ic('search',18)}<input id="cardQuery" type="search" aria-label="搜尋句庫" value="${esc(query)}" placeholder="搜尋英文、中文或例句"></label>
-  ${tab!=='word'?dropdown('sceneFilter',sceneOpts(),scene,'所有場景'):''}
-  ${tab!=='line'?dropdown('groupFilter',groupNames.map(s=>[s,s]),group,'所有主題')+dropdown('topicFilter',topicOpts(group),topic,'所有子題'):''}
+  ${tab==='library'?dropdown('shelf',asOpts(extra.map(x=>x.shelf)),shelf,'所有素材')+dropdown('section',asOpts(extra.filter(x=>!shelf||x.shelf===shelf).map(x=>x.section)),section,'所有分類'):tab!=='word'?dropdown('sceneFilter',sceneOpts(),scene,'所有場景'):''}
+  ${tab!=='line'&&tab!=='library'?dropdown('groupFilter',groupNames.map(s=>[s,s]),group,'所有主題')+dropdown('topicFilter',topicOpts(group),topic,'所有子題'):''}
   </div>`;
  }
  function match(){
-  const pool=tab==='mine'?saved:cards.filter(c=>c.kind===tab);
-  return pool.filter(c=>(!scene||c.scene===scene)&&(!group||topics[c.topic]?.group===group)&&(!topic||c.topic===topic)&&
+  const pool=tab==='mine'?saved:tab==='library'?extra:tab==='word'?[...cards,...extra].filter(c=>c.kind==='word'):[...cards,...extra].filter(c=>c.kind==='line'&&c.scene);
+  return pool.filter(c=>(!shelf||c.shelf===shelf)&&(!section||c.section===section)&&(!scene||c.scene===scene)&&(!group||topics[c.topic]?.group===group)&&(!topic||c.topic===topic)&&
     (!query||norm([cat(c),c.note,c.text,sample(c),topics[c.topic]?.group].join(' ')).includes(norm(query))));
  }
  function draw(){
@@ -81,7 +87,7 @@ const studio=(()=>{
   <button data-w="backup" ${saved.length?'':'disabled'}>備份全部</button><button data-w="import">匯入</button></div>`:'';
   $('#workRows').innerHTML=`<div class="workMeta"><span>${list.length} ${tab==='word'?'個詞組':'項'}</span>${actions}
    ${tab==='word'&&topic?`<button class="link" data-browse="${topic}">練習同一子題 ${ic('arrow',15)}</button>`:''}</div>
-  ${list.length?`<div class="cardList">${list.map(c=>row(c,own)).join('')}</div>`:
+  ${list.length?`${tab==='library'?'<p class="sourceInfo">可按用途或分類搜尋。筆記含書面語、學生錯例及練習情境，請按語境改寫，引用資料前先核實。</p>':''}<div class="cardList">${list.slice(0,limit).map(c=>row(c,own)).join('')}</div>${list.length>limit?`<button class="soft" data-w="more">再看 ${Math.min(list.length-limit,24)} 項</button>`:''}`:
    `<div class="blankList">${own&&!saved.length?'<h2>把想再用的句子留在這裏</h2><p>可以收藏句型、改寫例句，也可以新增自己的說法。</p><a class="link" href="#studio/line">挑選一句開始 →</a>':'找不到相符項目。<button class="link" data-w="reset">清除篩選</button>'}</div>`}`;
  }
  function refresh(){
@@ -185,12 +191,38 @@ const studio=(()=>{
    <button class="link" data-w="new">＋ 新增自己的句子</button>　<a class="link" href="#studio/mine">管理句庫</a></details>`;
  }
 
+ function ideas(items){
+  return `<ol class="ideas">${items.map(x=>{
+   const i=x.indexOf(':');
+   return `<li><strong>${esc(x.slice(0,i))}</strong><span>${esc(x.slice(i+1).trim())}</span></li>`
+  }).join('')}</ol>`
+ }
+ function answer(parts,a=false){
+  const names=a?['回應','主旨','解釋','舉例','扣題','交棒']:['主旨','解釋','舉例','扣題'];
+  return `<div class="spoken">${parts.map((p,i)=>`<div><small>${names[i]}</small><span lang="en">${esc(p)}</span></div>`).join('')}</div>
+   <small class="disclose">示範情境屬虛構，試講時請換成自己的經歷。</small>`;
+ }
+ function individual(q,i){
+  const a=ANSWERS[q.id]?.[6+i];
+  if(!a)return '';
+  return `<section class="irGuide"><h4>三個方向 · 選一個說深一點</h4>
+  ${ideas([a[0]+':'+a[1],a[4],a[5]])}
+  <details><summary>英文範答 · Sample answer ${ic('down',16)}</summary>
+  ${answer(a.slice(0,4))}<button class="link small" data-w="sample" data-n="${i}">改寫並收藏 ${ic('right',14)}</button></details></section>`;
+ }
+ function discussion(q){
+  const a=ANSWERS[q.id];
+  return a?`<p class="muted small">先比較三個方向，再選一個延伸。留意題目指定的角色和立場。</p>
+   ${ideas(a[0])}<details class="moreGuide"><summary>逐點構思 · 每題三個方向 ${ic('down',16)}</summary><div class="mapPrompt">${unpack(q)}</div></details>
+   <details class="moreGuide"><summary>示範發言 · 由接話到交棒 ${ic('down',16)}</summary>${answer(a[5],true)}<button class="link small" data-w="speech">改寫並收藏 ${ic('right',14)}</button></details>`:'';
+ }
+
  function tips(q){
   const [angle,example]=guides[q.id];
   return `<div class="guideTitle"><h2>本題拆解</h2><button class="soft" data-w="map">${ic('map',18)}思路圖</button></div>
-   <p class="muted small">${esc(q.zh)}　/　${tasks[q.task]}　·　以下是練習方向，可另選立場。</p>
+   ${discussion(q)}<details class="moreGuide" ${ANSWERS[q.id]?'':'open'}><summary>從一個情境切入 ${ic("down",15)}</summary><p class="muted small">${esc(q.zh)}　/　${tasks[q.task]}　·　以下是練習方向，可另選立場。</p>
    <p class="angle">${esc(angle)}</p>
-   <blockquote class="worked"><span lang="en">${esc(example)}</span><button class="link small" data-w="adapt">改寫並收藏 ${ic('right',14)}</button></blockquote>
+   <blockquote class="worked"><span lang="en">${esc(example)}</span><button class="link small" data-w="adapt">改寫並收藏 ${ic('right',14)}</button></blockquote></details>
    <h3>換你接話</h3><p lang="en" class="challenge">${esc(q.follow)}</p>
    <details class="moreGuide"><summary>展開答題步驟與句型 ${ic('down',16)}</summary>
    <p>${TASKS[q.task][1]}</p><p>${topics[q.topic].tip}</p>
@@ -220,16 +252,16 @@ const studio=(()=>{
  function unpack(q){
   const el=document.createElement('div');
   el.innerHTML=q.p;
-  $$('.bullet',el).slice(0,3).forEach((p,i)=>{
+  $$('.bullet',el).slice(0,ANSWERS[q.id]?4:3).forEach((p,i)=>{
    const [,label,tip,stem]=promptMoves.find(([re])=>re.test(p.textContent));
    const d=document.createElement('details');
-   d.innerHTML=`<summary><span>${i+1}</span><span lang="en">${p.innerHTML}</span>${ic('down',15)}</summary><div><strong>${label}</strong>　${tip}<p lang="en">${stem}</p></div>`;
+   d.innerHTML=`<summary><span>${i+1}</span><span lang="en">${p.innerHTML}</span>${ic('down',15)}</summary><div>${ANSWERS[q.id]?ideas(ANSWERS[q.id][1+i]):''}<strong>${label}</strong>　${tip}<p lang="en">${stem}</p></div>`;
    p.replaceWith(d);
   });
   return el.innerHTML;
  }
 
- const steps=['讀懂任務','構思論點','回應追問','開口試講'];
+ const steps=['比較立場','逐點構思','接話示範','開口試講'];
  function map(q){
   mapStep=0;if(lastId!==q.id){lastId=q.id;noteDraft=''}
   box.className='mind';
@@ -242,11 +274,10 @@ const studio=(()=>{
  function branch(q){
   const [angle,example]=guides[q.id],t=topics[q.topic];
   const content=[
-   `<p>${TASKS[q.task][1]}</p><div class="mapPrompt"><small>點開討論要點，練習逐點回應。</small>${unpack(q)}</div>`,
-   `<p>${esc(angle)}</p><h4>換一個角度想</h4><p>${t.tip}</p>
-   <details><summary>參考說法 ${ic('down',15)}</summary><p lang="en">${esc(example)}</p></details>`,
+   `<p>${TASKS[q.task][1]}</p>${ANSWERS[q.id]?ideas(ANSWERS[q.id][0]):`<p>${t.tip}</p><p>${esc(angle)}</p>`}`,
+   `<div class="mapPrompt"><small>點開討論要點，練習逐點回應。</small>${unpack(q)}</div>`,
    `<p>假設組員這樣問你，先回應對方的重點，再補充一個具體情境。</p><blockquote lang="en">${esc(q.follow)}</blockquote>
-   <h4>可以試用</h4><p lang="en">${esc(t.phrase)}</p>`,
+   ${ANSWERS[q.id]?`<details><summary>另一段示範 ${ic("down",15)}</summary>${answer(ANSWERS[q.id][5],true)}</details>`:`<p lang="en">${esc(example)}</p>`}<h4>可以試用</h4><p lang="en">${esc(t.phrase)}</p>`,
    `<p>看着關鍵詞試講一次。說明原因，舉一個例子，最後把話題交給組員。</p><div class="cueWords">${words(q.topic).map(c=>`<span lang="en">${esc(c.text)}</span>`).join('')}</div>
    <label>寫低一句想再用的說法<textarea id="draft" rows="3" maxlength="1500" placeholder="Your turn…">${esc(noteDraft)}</textarea></label>`
   ];
@@ -258,11 +289,14 @@ const studio=(()=>{
   if($('#draft'))$('#draft').oninput=e=>{noteDraft=e.target.value;$('[data-w="draft"]').disabled=!noteDraft.trim()};
  }
  document.addEventListener('input',e=>{
-  if(e.target.id==='cardQuery'){query=e.target.value;draw()}
+  if(e.target.id==='cardQuery'){query=e.target.value;limit=24;draw()}
  });
  document.addEventListener('change',e=>{
   if(!e.target.matches('#workFilters select'))return;
   const {name,value}=e.target;
+  limit=24;
+  if(name==='shelf'){shelf=value;section='';filters()}
+  if(name==='section'){section=value;filters()}
   if(name==='sceneFilter')scene=value;
   if(name==='groupFilter'){group=value;topic='';filters()}
   if(name==='topicFilter'){topic=value;if(value)group=topics[value].group;filters()}
@@ -271,7 +305,7 @@ const studio=(()=>{
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-w]');if(!b)return;
   const {w,key:i,own,n}=b.dataset;
-  const c=own?saved.find(x=>x.id===i):cards[i];
+  const c=own?saved.find(x=>x.id===i):i?.startsWith('e')?extra[+i.slice(1)]:cards[i];
   const q=current;
   switch(w){
    case 'close':box.close();break;
@@ -286,14 +320,17 @@ const studio=(()=>{
    case 'pdf':paper();break;
    case 'backup':backup();break;
    case 'import':picker.click();break;
-   case 'reset':topic=group=query=scene='';filters();draw();break;
+   case 'more':limit+=24;draw();break;
+   case 'reset':shelf=section=topic=group=query=scene='';filters();draw();break;
    case 'map':map(q);break;
    case 'step':case 'prev':case 'next':mapStep=w==='step'?+n:mapStep+(w==='prev'?-1:1);branch(q);box.scrollTop=0;break;
    case 'draft':openEditor({text:noteDraft,topic:q.topic,note:q.zh,scene:'接話延伸'});break;
+   case 'sample':openEditor({text:ANSWERS[q.id][6+(+n)].slice(0,4).join(' '),topic:q.topic,note:strip(q.b[+n]),scene:'個人回應'});break;
+   case 'speech':openEditor({text:ANSWERS[q.id][5].join(' '),topic:q.topic,note:q.zh,scene:'接話延伸'});break;
    case 'adapt':openEditor({text:guides[q.id][1],topic:q.topic,note:q.zh,scene:'舉例論證'});break;
    case 'useFrame':openEditor({text:TASKS[q.task][2],topic:q.topic,note:q.zh,scene:'接話延伸'});break;
   }
  });
  window.addEventListener('storage',e=>{if(e.key===key){restore();refresh()}});
- return {pageView,tips,restore,close(){if(box.open)box.close()}};
+ return {individual,pageView,tips,restore,close(){if(box.open)box.close()}};
 })();
