@@ -228,7 +228,7 @@ function bilingualPartA(q){
  const aBlocks=aHtml.match(re)||[], pBlocks=pHtml.match(re)||[];
  if(aBlocks.length+pBlocks.length!==zh.length)return `${aHtml}<section class="prompt">${pHtml}</section>`;
  let i=0;
- const interleave=blocks=>blocks.map(b=>`${b}<div class="zh-line" lang="zh-HK">${zh[i++]}</div>`).join('\n');
+ const interleave=blocks=>blocks.map(b=>{const t=zh[i++];return t?`${b}<div class="zh-line" lang="zh-HK">${t}</div>`:b;}).join('\n');
  return `${interleave(aBlocks)}<section class="prompt">${interleave(pBlocks)}</section>`;
 }
 function renderTab(){
