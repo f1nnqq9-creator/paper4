@@ -4,7 +4,7 @@ const studio=(()=>{
  const scenes=[...new Set(cards.map(c=>c.scene).filter(Boolean))];
  const box=document.getElementById('workbox');
  const picker=document.getElementById('importFile');
- const kinds={line:'口試句型',word:'主題詞彙',library:'素材庫',mine:'我的句庫'};
+ const kinds={line:'實戰戰術',word:'主題詞彙',library:'素材庫',mine:'我的句庫'};
  let saved=[], tab='line',scene='',group='',topic='',query='';
  let edit=null, mapStep=0, lastId='', noteDraft='';
  let shelf='',section='',limit=24;
