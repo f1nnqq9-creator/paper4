@@ -1,0 +1,52 @@
+# 校園與學習|book
+ed|課程與教學|同一堂課，基礎較弱和進度較快的同學各會得到甚麼？|cater for different learning needs|A short trial would tell us which students need more support.
+ex|校規與評核|分開討論規則的原意和實行時的漏洞。誰最容易被忽略？|make an exception for|Would the same rule be fair to students with very different home lives?
+st|學習工具與習慣|把完成得快和真正學會分開，用一次溫習前後的差別說明。|retain information|It saves time, but could you explain the idea a week later?
+lg|語言與溝通|找一個有真實聽眾的場景，說明語氣、表達或媒介怎樣影響理解。|get the message across|I would write to a real person. That gives me a reason to choose my words carefully.
+rd|閱讀與推廣|把很少閱讀的同學放在首位。怎樣降低第一次參與的門檻？|get into the habit of reading|A five-minute taster might draw in students who rarely pick up a book.
+cl|學會與校園活動|選一位平時不參加活動的同學，想像他從報名到參與的過程。|get more students involved|Could we offer a short taster session before asking people to sign up?
+# 升學與就業|case
+ca|選科與職涯規劃|將興趣、能力和前景分開比較。找一個可以低成本試錯的途徑。|make an informed choice|Talking to someone in the field could give us a clearer picture of the daily routine.
+jo|實習與兼職|挑出一項工作任務，連到能學到的技能，再考慮時間或保障。|gain hands-on experience|The hours matter as much as the pay if you have lessons the next morning.
+wk|工作環境與權益|把同一項改變放在僱主和僱員的角度各想一次。誰承擔成本？|a fair working environment|What works for an employer may put extra pressure on a new recruit.
+go|跨境升學與工作|將機會換算成具體的一天，考慮通勤、生活費和支援網絡。|adjust to a new environment|A higher salary might make less of a difference once you factor in rent.
+# 科技與網絡|cpu
+so|社交媒體與形象|同一則帖文，在朋友之間和公開平台會引起甚麼不同反應？|feel pressure to fit in|Even a casual post can reach people outside your circle of friends.
+pr|資訊真偽與私隱|指出資料由誰取得、可能如何被濫用，再提出一項可執行的保障。|verify the source|Before sharing it, I would check who produced it and why.
+dv|智能裝置與依賴|先舉一個裝置有用的時刻，再說明何時這種方便會帶來干擾。|rely too heavily on|I find it useful on the way to school, but it can be a distraction in class.
+ai|人工智能與自動化|把一份工作拆成重複步驟和突發情況，討論人手在哪一步最重要。|handle routine tasks|A machine can follow a set of instructions. Who steps in when something goes wrong?
+sp|太空與科學探索|比較探索帶來的長期知識與眼前成本。分清推測和已有證據。|justify the cost|What could we learn from this that we cannot find out here on Earth?
+# 家庭與成長|people
+fa|親子與代際關係|從一次具體分歧出發，分別說出家長的顧慮和子女的需要。|set clear boundaries|Could they agree on a few ground rules and review them after a month?
+pe|同輩與個人成長|想像一次失敗或群體壓力。甚麼反應能幫當事人下次獨立應對？|cope with peer pressure|It is easier to speak up if one person in the group is willing to listen.
+id|外表與身份認同|分清個人喜好與社會期望。舉一個因外表或標籤而被誤解的例子。|challenge a stereotype|Our first impression of someone can change once we get to know them.
+# 健康與運動|heart
+mh|情緒與壓力|說出壓力出現的具體時刻，再比較短期紓緩和長期支援。|take a break from|It may help us unwind after a long day, but the source of the stress is still there.
+hl|睡眠與健康習慣|用上課日時間表說明一個好習慣何以難維持，再提出小改動。|stick to a routine|A small change that fits into our daily routine is more likely to last.
+ft|運動與安全|從初學者出發，考慮場地、指導、安全和持續參與的誘因。|lower the risk of injury|A beginners’ session would let students try it at their own pace.
+# 飲食與消費|bag
+fd|飲食文化與潮流|把價錢、方便程度和文化意義放進同一個消費情境，例如午飯時間。|value for money|For someone on a short lunch break, a quick meal can be just as important as a cheap one.
+nt|飲食與營養|比較方便、口味和長期習慣，想想怎樣讓學生願意嘗試。|make healthier choices|If we want students to try it, taste and price will matter as much as the message.
+fi|理財與價值觀|以一週零用錢為例，對比即時滿足和長期目標。|live within a budget|Tracking small purchases helped me see where my money was going.
+sh|購物與品牌|同一個購買決定，從消費者與店主兩方討論。甚麼會令顧客回頭？|build customer loyalty|A discount may bring people in once. What would make them come back?
+bu|創業與服務|選定目標顧客，說出他們願意付費的原因，再考慮營運成本。|meet a need in the market|We could test demand with a small trial before investing more money.
+# 文化與娛樂|film
+mv|影視與節目|比較兩群觀眾看重的體驗，舉一個節目細節支持建議。|appeal to a wider audience|What might be obvious to local viewers could be confusing for a first-time visitor.
+mu|音樂與表演|從觀眾現場體驗切入，再想如何吸引不熟悉這種表演的人。|engage the audience|A short introduction could help newcomers connect with the performance.
+ar|藝術與創作|選一個設計、畫面或媒介，解釋它如何表達主題和吸引觀眾。|bring an idea to life|Which detail would someone still remember a day later?
+gm|遊戲與玩具|把吸引力拆成挑戰、社交或懷舊。比較新玩家和長期愛好者。|a sense of achievement|Part of the appeal is being able to share the experience with friends.
+cu|傳統與本土文化|把習俗的核心意義與做法分開。哪一部分可以改，哪一部分值得保留？|keep a tradition alive|Could we keep the meaning of the tradition while changing the way we celebrate it?
+ce|名人與榜樣|從一個具體決定或困難切入，連到學生自己可以實踐的行動。|set an example|I would ask about a setback and what they did differently the next time.
+# 城市與旅遊|city
+hs|住屋與城市規劃|比較居民、商戶和訪客的需要。誰會受惠，誰可能被迫搬走？|make better use of space|What would this change mean for someone who already lives there?
+tr|交通與出行|跟着一位乘客走完整段路，指出時間、轉乘或安全上的困難。|ease traffic congestion|Would this actually shorten the journey during the morning rush?
+to|旅遊與城市形象|想像第一次來港的旅客，設計一個可記住的體驗，再考慮居民的感受。|attract visitors|Could we spread visitors across different districts so that one street does not get too crowded?
+ou|遊學與戶外體驗|用學習收穫、費用和安全比較選項，補上一個可行的後備安排。|step outside my comfort zone|What would students learn on this trip that they could not learn in a classroom?
+# 社會與公民|scale
+eq|平等與社會支援|選一群容易被忽略的人，指出他們遇到的障礙和能直接幫忙的措施。|have equal access to|The same offer may be much harder for some families to take up.
+ru|規則與公共安全|先說明要避免哪種傷害，再比較教育、限制和處罰的實際效果。|enforce a rule fairly|How would we apply that rule without penalising people who have no real choice?
+vo|義工與社區服務|先問受助者需要甚麼，再討論義工培訓、資源和成效。|make a lasting difference|How could we find out whether the people involved actually found it useful?
+# 環境與生態|leaf
+an|動物與人類|比較動物福祉、人身安全和社區利益，試找衝突較少的做法。|protect animal welfare|Could we reduce the risk to people without putting the animals in danger?
+gr|綠色生活與減廢|由一件物品的去向切入，考慮成本、便利程度和誰願意長期參與。|cut down on waste|Would people still do it if it took an extra ten minutes every day?
+na|城市自然與耕作|把好處落到社區日常，想清楚場地、照料和假期人手安排。|bring people closer to nature|Who would look after the site during the holidays?
