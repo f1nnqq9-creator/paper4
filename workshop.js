@@ -59,7 +59,7 @@ const studio=(()=>{
   topic=t&&Object.hasOwn(topics,t)?t:'';
   group=topic?topics[topic].group:'';
   shelf=section=scene=query='';limit=24;
-  main.innerHTML=banner('口說工房','選一句，用自己的例子說一遍，再存入句庫。','SPEAKING WORKSHOP')+
+  main.innerHTML=banner('武器庫','選一句，用自己的例子說一遍，再存入句庫。','SPEAKING ARSENAL')+
   `<div class="workshop"><div class="worktabs">${entries(kinds).map(([id,v])=>`<a class="${tab===id?'chosen':''}" href="#studio/${id}">${v}${id==='mine'?` <small id="myCount">${saved.length}</small>`:''}</a>`).join('')}
   <button class="primary" data-w="new">${ic('plus',16)}新增</button></div>
   <div id="workFilters"></div><div id="workRows"></div>
@@ -171,7 +171,7 @@ const studio=(()=>{
    }
    if(!add.length)return toast('沒有新的收藏');
    if(storeCards([...add,...saved])){pageView('mine');toast('已合併 '+add.length+' 項')}
-  }catch{toast('請選擇口說工房的 JSON 備份檔')}
+  }catch{toast('請選擇武器庫的 JSON 備份檔')}
  };
  function paper(){
   const list=match();if(!list.length)return;
@@ -217,13 +217,19 @@ const studio=(()=>{
    <details class="moreGuide"><summary>示範發言 · 由接話到交棒 ${ic('down',16)}</summary>${answer(a[5],true)}<button class="link small" data-w="speech">改寫並收藏 ${ic('right',14)}</button></details>`:'';
  }
 
+ function topicVocab(q){
+  const list=typeof TOPIC_VOCAB!=='undefined'&&TOPIC_VOCAB[q.id];
+  if(!list||!list.length)return '';
+  return `<details class="moreGuide" open><summary>Topic Vocab ${ic('down',16)}</summary>
+   <div class="spoken">${list.map(([w,zh])=>`<div><small>詞彙</small><span lang="en"><strong>${esc(w)}</strong> — ${esc(zh)}</span></div>`).join('')}</div></details>`;
+ }
  function tips(q){
   const [angle,example]=guides[q.id];
   return `<div class="guideTitle"><h2>本題拆解</h2><button class="soft" data-w="map">${ic('map',18)}思路圖</button></div>
    ${discussion(q)}<details class="moreGuide" ${ANSWERS[q.id]?'':'open'}><summary>從一個情境切入 ${ic("down",15)}</summary><p class="muted small">${esc(q.zh)}　/　${tasks[q.task]}　·　以下是練習方向，可另選立場。</p>
    <p class="angle">${esc(angle)}</p>
    <blockquote class="worked"><span lang="en">${esc(example)}</span><button class="link small" data-w="adapt">改寫並收藏 ${ic('right',14)}</button></blockquote></details>
-   <h3>換你接話</h3><p lang="en" class="challenge">${esc(q.follow)}</p>
+   ${topicVocab(q)}
    <details class="moreGuide"><summary>展開答題步驟與句型 ${ic('down',16)}</summary>
    <p>${TASKS[q.task][1]}</p><p>${topics[q.topic].tip}</p>
    <blockquote lang="en">${TASKS[q.task][2]}</blockquote>
@@ -276,8 +282,8 @@ const studio=(()=>{
   const content=[
    `<p>${TASKS[q.task][1]}</p>${ANSWERS[q.id]?ideas(ANSWERS[q.id][0]):`<p>${t.tip}</p><p>${esc(angle)}</p>`}`,
    `<div class="mapPrompt"><small>點開討論要點，練習逐點回應。</small>${unpack(q)}</div>`,
-   `<p>假設組員這樣問你，先回應對方的重點，再補充一個具體情境。</p><blockquote lang="en">${esc(q.follow)}</blockquote>
-   ${ANSWERS[q.id]?`<details><summary>另一段示範 ${ic("down",15)}</summary>${answer(ANSWERS[q.id][5],true)}</details>`:`<p lang="en">${esc(example)}</p>`}<h4>可以試用</h4><p lang="en">${esc(t.phrase)}</p>`,
+   `<p>參考下面的接話示範，先回應組員重點，再提出自己的觀點與交棒問題。</p>
+   ${ANSWERS[q.id]?answer(ANSWERS[q.id][5],true):`<p lang="en">${esc(example)}</p>`}<h4>可以試用</h4><p lang="en">${esc(t.phrase)}</p>`,
    `<p>看着關鍵詞試講一次。說明原因，舉一個例子，最後把話題交給組員。</p><div class="cueWords">${words(q.topic).map(c=>`<span lang="en">${esc(c.text)}</span>`).join('')}</div>
    <label>寫低一句想再用的說法<textarea id="draft" rows="3" maxlength="1500" placeholder="Your turn…">${esc(noteDraft)}</textarea></label>`
   ];

@@ -126,7 +126,7 @@ function refresh(){
 
 function topicsPage(){
  const rows=groupNames.map(g=>[g,all.filter(q=>q.group===g)]).sort((a,b)=>b[1].length-a[1].length);
- main.innerHTML=banner('主題索引','按可共用的論點和語料分類。選一個子題，集中練習相近的試題。','BY TOPIC')+
+ main.innerHTML=banner('分類練習','按可共用的論點和語料分類。選一個子題，集中練習相近的試題。','BY TOPIC')+
  `<div class="indexgrid">${rows.map(([g,set])=>`<section class="panel"><button class="wide" data-browse="${g}">${ic(groups[g],21)}${g}<span>${set.length} 套 ${ic('right',14)}</span></button><div class="bar"><div style="width:${100*set.length/rows[0][1].length}%"></div></div>${entries(topics).filter(([,t])=>t.group===g).map(([k,t])=>`<button data-browse="${k}">${t.name}<span>${set.filter(q=>q.topic===k).length}</span></button>`).join('')}</section>`).join('')}</div>`;
 }
 function report(year){
@@ -170,10 +170,10 @@ function aboutPage(){
  main.innerHTML=banner('資料來源與使用說明','HKDSE English Language · Paper 4 Speaking','ABOUT')+
  `<div class="reading copy"><h2>試題範圍</h2><p>2012 至 2019 年及 2023 至 2026 年共 ${total-3} 套，另有 2012 PP 三套練習卷。根據所提供的考評報告，2020 至 2022 年口試取消。</p>
  <p>所有英文題文以所附 Markdown 為準，保留原有用字、圖說及缺字註記，略去掃描定位標記。沒有附上圖片。2024 年 1.2 及 7.3 有原檔註解。2025 年 1.3、4.3 及 7.1 部分原文被遮擋或有缺字，閱讀版按上下文補足四處，補寫部分加上虛線。這些補文並非核實原文，原檔維持不變。</p>
- <h2>怎樣練習</h2><p>可搜尋英文材料、個人回應題、中文主題詞或「2026 1.1」。隨機抽題只會從目前的篩選結果中抽取。每套試題歸入一個主題和一個子題，題型按主要討論任務歸類。主題索引的橫條以收錄最多的類別為基準。</p>
+ <h2>怎樣練習</h2><p>可搜尋英文材料、個人回應題、中文主題詞或「2026 1.1」。隨機抽題只會從目前的篩選結果中抽取。每套試題歸入一個主題和一個子題，題型按主要討論任務歸類。分類練習的橫條以收錄最多的類別為基準。</p>
  <p>先用 10 分鐘閱讀材料和記關鍵字，再進行 8 分鐘小組討論（三人組用 6 分鐘）。在 Part B 可隨機抽一道問題，練習最多一分鐘的個人回應。可在「練習提示」查看建議；選取個人回應題會顯示相應的練習框架。時間分段僅供練習參考。</p>
- <p>在「練習提示」打開思路圖，依次審題、提出觀點、回應追問和試講。示範句可以改寫後存進<a href="#studio" class="link">口說工房</a>。按口試場景選句型，按題目找詞彙，或到<a class="link" href="#studio/library">素材庫</a>搜尋完整分類。在「我的句庫」列印或另存 PDF。下載備份可將句庫帶到另一部裝置或另一個網址，匯入時會合併相同內容。</p>
- <p>可從瀏覽器將本站加到主畫面。首次連線並完成快取後，可離線使用題庫、工房及考評報告。原始檔案和外部連結仍需網絡。</p>
+ <p>在「練習提示」打開思路圖，依次審題、提出觀點、回應追問和試講。示範句可以改寫後存進<a href="#studio" class="link">武器庫</a>。按口試場景選句型，按題目找詞彙，或到<a class="link" href="#studio/library">素材庫</a>搜尋完整分類。在「我的句庫」列印或另存 PDF。下載備份可將句庫帶到另一部裝置或另一個網址，匯入時會合併相同內容。</p>
+ <p>可從瀏覽器將本站加到主畫面。首次連線並完成快取後，可離線使用題庫、武器庫及考評報告。原始檔案和外部連結仍需網絡。</p>
  <p>個人句庫、收藏、待複習及已練習標記只會保存在目前瀏覽器。清除網站資料或使用私人瀏覽可能令紀錄消失。</p>
  <h2>資料與編輯</h2><p>本站為獨立練習工具，與考評局沒有隸屬關係。考評報告英文原文按年從掃描本轉錄，保留發音和語法錯誤示例。個別字詞和符號可能有辨識誤差。中文摘要供快速查閱。「本題例子」只採用報告有明確對應題號的內容。分類、中文檢索詞、練習提示與英文示例由本站編寫，並非官方評分準則或標準答案。原題及報告權利歸各自權利人所有。</p>
  <div class="chips">${years.map(y=>`<a href="${y}.md">${displayYear(y)}</a>`).join('')}<a href="#notes">考評報告</a></div><p><a class="link" href="https://github.com/f1nnqq9-creator/paper4">GitHub 原始檔案 ${ic('arrow',16)}</a></p></div>`;
