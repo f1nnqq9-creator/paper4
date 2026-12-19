@@ -1,9 +1,10 @@
 *{box-sizing:border-box}
+html{touch-action:manipulation}
 :root{--bg:#fff;--ink:#172033;--ink2:#303b50;--muted:#637087;--faint:#8691a5;--line:#e6eaf1;--edge:#d9dfe9;--tint:#f7f9fc;--blue:#305bf3;--pale:#edf3ff;--solid:#305bf3;--hover:#2249d7;--radius:11px;color-scheme:light}
 [data-theme=dark]{--bg:#121721;--ink:#f0f3fa;--ink2:#d8dfed;--muted:#abb6cd;--faint:#93a0b8;--line:#283140;--edge:#384359;--tint:#192131;--blue:#91acff;--pale:#1c2e53;--solid:#365fef;--hover:#426cff;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang HK","Microsoft JhengHei",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang HK","Microsoft JhengHei",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;touch-action:manipulation}
 h1,h2,h3,h4,p{margin:0}
-a,button,input,select{font:inherit;color:inherit;background:none;text-decoration:none;border:0;padding:0}
+a,button,input,select{font:inherit;color:inherit;background:none;text-decoration:none;border:0;padding:0;touch-action:manipulation}
 button,a,select,summary{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s,background-color .15s,border-color .15s}
 button,.link,.iconbtn,.util a,.trail a,.select,.timing,.sort,.logo,.desc,.meta,summary{display:inline-flex;align-items:center;gap:8px}
 button,.iconbtn{justify-content:center}
