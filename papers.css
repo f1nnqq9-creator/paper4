@@ -4,7 +4,9 @@
 #paperOptions [hidden]{display:none}
 #paperOptions h2{font-size:21px;letter-spacing:-.3px;margin:0}
 #paperOptions .iconbtn{width:32px;height:32px;color:var(--muted)}
-#paperOptions .paper-name{font-size:14px;color:var(--muted);margin:4px 0 22px;overflow-wrap:anywhere}
+#paperOptions .paper-name{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin:4px 0 18px;overflow-wrap:anywhere}
+.paper-name span{word-break:keep-all;text-wrap:balance;user-select:all;-webkit-user-select:all;font-variant-numeric:tabular-nums}
+.paper-copy{flex:none;color:var(--blue);font-weight:550;font-size:12px;padding:6px 0;margin-left:auto}
 #paperOptions fieldset{min-width:0;margin:0 0 20px;padding:0;border:0}
 #paperOptions legend{padding:0;font-weight:600;font-size:14px;margin-bottom:8px}
 .paper-choices{display:flex;gap:5px;border-radius:12px;padding:4px;background:var(--tint);border:1px solid var(--line)}

@@ -13,13 +13,25 @@
  const choices=(name,items)=>`<div class="paper-choices">${items.map(([value,label,info],i)=>
   `<label><input type="radio" name="${name}" value="${value}" ${i?'':'checked'}><span>${label}${info?`<small>${info}</small>`:''}</span></label>`).join('')}</div>`;
  const yearList=y=>questions.filter(q=>q.year===y).sort((a,b)=>a.no.localeCompare(b.no,'en',{numeric:true}));
+ // The browser adds the .pdf extension when saving the print job.
+ function paperTitle(list,{scope,topic,exam,zh,guide}){
+  const first=list[0],last=list[list.length-1];
+  const year=displayYear(first.year);
+  let label;
+  if(scope==='topic')label=`${topic} ${list.length}套`;
+  else if(scope==='year')label=`${year} 全年 ${list.length}套`;
+  else if(list.length===1)label=`${year} ${first.no} ${first.zh||first.title}`;
+  else label=`${year} ${first.no}–${last.no}`;
+  const parts=[label,`DSE P4 ${exam?'考官卷':'考生卷'}`,zh&&'中英對照',guide&&'附題解'];
+  return parts.filter(Boolean).join(' - ').replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim();
+ }
  function openPaper(q){
   cleanup();
   const scopes=q?[['one','目前題目'],['range','題號範圍'],['year','全年'],['topic','按主題']]:
    [['topic','按主題'],['range','題號範圍'],['year','全年']];
   box.innerHTML=`<form>
    <div class="dialogTop"><h2 id="paperTitle">列印試題</h2><button type="button" class="iconbtn" aria-label="關閉">${ic('x',20)}</button></div>
-   <div class="paper-name"></div>
+   <div class="paper-name"><span aria-live="polite"></span><button type="button" class="paper-copy" title="複製檔名" aria-live="polite">複製檔名</button></div>
    <fieldset><legend>列印範圍</legend>
     ${choices('scope',scopes)}
     <div class="paper-fields" hidden>${pick('paperYear','年份')}${pick('fromNo','起始題號')}<span>至</span>${pick('toNo','結束題號')}</div>
@@ -38,7 +50,25 @@
     <button class="primary" type="submit">${ic('print')}列印 / PDF</button></div>
    <p class="paper-help">在列印視窗選「另存為 PDF」。建議使用 A4，關閉頁首和頁尾。</p>
   </form>`;
-  const subtitle=$('.paper-name',box),topicFields=$('.paper-topics',box);
+  const subtitle=$('.paper-name span',box),copy=$('.paper-copy',box),topicFields=$('.paper-topics',box);
+  let copyTimer;
+  copy.onclick=async()=>{
+   const filename=subtitle.textContent;
+   try{
+    await navigator.clipboard.writeText(filename);
+    if(filename!==subtitle.textContent)return;
+    copy.textContent='已複製';
+    clearTimeout(copyTimer);
+    copyTimer=setTimeout(()=>copy.textContent='複製檔名',1600);
+   }catch{
+    const range=document.createRange();
+    range.selectNodeContents(subtitle);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copy.textContent='請手動複製';
+   }
+  };
   const form=$('form',box),c=form.elements,summary=$('[role=status]',form),fields=$('.paper-fields',form);
   const submit=$('[type=submit]',form);
   c.paperYear.replaceChildren(...years.map(y=>new Option(displayYear(y),y)));
@@ -52,7 +82,10 @@
    if(items.some(([k])=>k===initial))c.printTopic.value=initial;
    c.printTopic.parentElement.hidden=!group;
   }
-  const topicLabel=()=>topics[c.printTopic.value]?.name||c.printGroup.value;
+  const settings=()=>({
+   scope:c.scope.value,topic:topics[c.printTopic.value]?.name||c.printGroup.value,
+   exam:c.edition.value==='exam',zh:c.bilingual.checked,guide:c.guided.checked
+  });
   loadTopics(q?.topic||f.topic);
   function loadYear(){
    const list=yearList(c.paperYear.value);
@@ -82,9 +115,9 @@
     $('summary',details).textContent=`查看所選題目（${list.length} 套）`;
     $('div',details).innerHTML=list.map(x=>`<p><span>${displayYear(x.year)} · ${x.no}</span>${esc(x.zh)}</p>`).join('');
    }
-   subtitle.textContent=byTopic?'按主題選取歷屆試題，由新至舊排列。':
-    c.scope.value==='one'?`${displayYear(q.year)}　${q.no}　${q.title}`:
-    displayYear(c.paperYear.value)+'　'+list[0].no+' – '+list[list.length-1].no;
+   subtitle.textContent=list.length?paperTitle(list,settings())+'.pdf':'按主題選取歷屆試題，由新至舊排列。';
+   copy.hidden=!list.length;
+   copy.textContent='複製檔名';
    $('.paper-note',form).textContent=c.edition.value==='exam'?'題解另附於卷末，每套含 Part A 構思及 Part B 八題範答。':'卷末另附 Part A 構思及示範發言，不含 Part B。';
    summary.textContent=list.length?`${byTopic?'歷屆':displayYear(list[0].year)} · ${list.length} 套試題`:'請先選擇主題';
    submit.disabled=!list.length;
@@ -105,7 +138,7 @@
    e.preventDefault();
    const list=selection();
    if(!list.length||submit.disabled)return;
-   const options={exam:c.edition.value==='exam',zh:c.bilingual.checked,guide:c.guided.checked};
+   const options=settings();
    const ticket=++job;
    const lock=busy=>{for(const x of $$('input,select,button[type=submit]',form))x.disabled=busy};
    lock(true);
@@ -113,11 +146,12 @@
    try{
     await prepare(list,options,ticket);
     if(ticket!==job||!box.open)return;
-    const range=list.length===1?list[0].no:list[0].no+'–'+list[list.length-1].no;
-    const tag=c.scope.value==='topic'?topicLabel():displayYear(list[0].year)+' - '+range;
-    box.close();
     oldTitle=document.title;
-    document.title=`Paper 4 - ${tag} - ${options.exam?'A+B':'A'}${options.zh?' - 中文對照':''}${options.guide?' - 題解':''}`;
+    document.title=paperTitle(list,options);
+    // Let the browser receive the new tab title before it captures the print job.
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    if(ticket!==job||!box.open)return;
+    box.close();
     document.head.append(pageStyle);
     document.body.classList.add('printingPaper');
     window.print();
