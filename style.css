@@ -454,3 +454,10 @@ footer.wrap{font-size:11px;gap:14px;margin-top:42px;flex-wrap:wrap}.trail{font-s
 .zh-line table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
 .zh-line th,.zh-line td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .zh-line th{background:var(--tint);color:var(--ink2);font-weight:600}
+
+/* Keep the original text wrap where there is room for two columns. */
+.papertext .paper-photo{display:block;float:right;width:35%;max-width:270px;height:auto;margin:6px 0 12px 22px;border-radius:6px;break-inside:avoid}
+.papertext .prompt{clear:both}
+@media screen and (max-width:560px){
+ .papertext .paper-photo{float:none;width:100%;max-width:310px;margin:18px auto}
+}

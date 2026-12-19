@@ -169,11 +169,11 @@ function jumpToPart(id){
 function aboutPage(){
  main.innerHTML=banner('資料來源與使用說明','HKDSE English Language · Paper 4 Speaking','ABOUT')+
  `<div class="reading copy"><h2>試題範圍</h2><p>2012 至 2019 年及 2023 至 2026 年共 ${total-3} 套，另有 2012 PP 三套練習卷。根據所提供的考評報告，2020 至 2022 年口試取消。</p>
- <p>所有英文題文保留原有用字、圖說及缺字註記，沒有附上圖片。2024 年 1.2 及 7.3 有原檔註解。Part A 題目頁另設「中文逐行對照」按鍵，可一鍵顯示或隱藏對應的繁體中文翻譯。</p>
+ <p>英文題文保留原有用字及缺字註記。2026 年有配圖的題目附上試卷原圖，其餘年份保留文字圖說。2024 年 1.2 及 7.3 有原檔註解。Part A 題目頁另設「中文逐行對照」按鍵，可一鍵顯示或隱藏對應的繁體中文翻譯。</p>
  <h2>怎樣練習</h2><p>可搜尋英文材料、個人回應題、中文主題詞或「2026 1.1」。隨機抽題只會從目前的篩選結果中抽取。每套試題歸入一個主題和一個子題，題型按主要討論任務歸類。分類練習的橫條以收錄最多的類別為基準。</p>
  <p>先用 10 分鐘閱讀材料和記關鍵字，再進行 8 分鐘小組討論（三人組用 6 分鐘）。在 Part B 可隨機抽一道問題，練習最多一分鐘的個人回應。可在「練習提示」查看建議；選取個人回應題會顯示相應的練習框架。時間分段僅供練習參考。</p>
  <p>在「練習提示」打開思路圖，依次審題、提出觀點、回應追問和試講。示範句可以改寫後存進<a href="#studio" class="link">武器庫</a>。按口試場景選實戰戰術，按題目找詞彙，或到<a class="link" href="#studio/library">素材庫</a>搜尋完整分類。在「我的句庫」列印或另存 PDF。下載備份可將句庫帶到另一部裝置或另一個網址，匯入時會合併相同內容。</p>
- <p>可從瀏覽器將本站加到主畫面。首次連線並完成快取後，可離線使用題庫、武器庫及考評報告。</p>
+ <p>可從瀏覽器將本站加到主畫面。首次連線並完成快取後，可離線使用題庫、武器庫及考評報告。配圖在開啟相應題目時才載入及快取。</p>
  <p>個人句庫、收藏、待複習及已練習標記只會保存在目前瀏覽器。清除網站資料或使用私人瀏覽可能令紀錄消失。</p>
  <h2>資料與編輯</h2><p>本站為獨立練習工具，與考評局沒有隸屬關係。考評報告英文原文按年從掃描本轉錄，保留發音和語法錯誤示例。個別字詞和符號可能有辨識誤差。中文摘要供快速查閱。「本題例子」只採用報告有明確對應題號的內容。分類、中文檢索詞、練習提示與英文示例由本站編寫，並非官方評分準則或標準答案。原題及報告權利歸各自權利人所有。</p>
  <div class="chips"><a href="#notes">考評報告</a></div></div>`;
@@ -231,6 +231,30 @@ function bilingualPartA(q){
  const interleave=blocks=>blocks.map(b=>{const t=zh[i++];return t?`${b}<div class="zh-line" lang="zh-HK">${t}</div>`:b;}).join('\n');
  return `${interleave(aBlocks)}<section class="prompt">${interleave(pBlocks)}</section>`;
 }
+// Place each scan beside its original paragraph after aligning bilingual text.
+const paperPhotos={
+ '2026-1.1':['Two years ago,',454,264],
+ '2026-2.1':['The matcha revolution',387,260],
+ '2026-5.3':['A desk in the co-working space',554,353]
+};
+function placePaperPhoto(q){
+ const photo=paperPhotos[q.id];
+ if(!photo)return;
+ const [start,width,height]=photo;
+ const caption=$('.papertext > p.caption');
+ const paragraph=$$('.papertext > p').find(p=>p.textContent.trim().startsWith(start));
+ if(!caption||!paragraph)return;
+ const img=new Image(width,height);
+ img.className='paper-photo';
+ img.alt=caption.textContent.replace(/^\[Image:\s*|\]$/g,'').trim();
+ img.lang='zh-HK';
+ img.decoding='async';
+ img.loading='lazy';
+ img.onerror=()=>img.replaceWith(caption);
+ img.src=`images/${q.year}/${q.no}.webp`;
+ caption.remove();
+ paragraph.before(img);
+}
 function renderTab(){
  const q=current,t=topics[q.topic], [kind,tip,line]=TASKS[q.task];
  $$('[data-tab]').forEach(b=>b.classList.toggle('chosen',activeTab===b.dataset.tab));
@@ -238,6 +262,7 @@ function renderTab(){
  if(activeTab==='a'){
  const hasZh=typeof ZH_TRANS!=='undefined'&&ZH_TRANS[q.id];
  $('#article').innerHTML=`<div class="papertext" lang="en"><div class="partHead partAHead" lang="zh-HK"><h2>${q.partA}</h2>${hasZh?`<button class="soft" data-act="toggle-zh" aria-pressed="${showZh}">${ic('book',16)}${showZh?'隱藏中文對照':'中文逐行對照'}</button>`:''}</div>${q.reading?'<p class="edited" lang="zh-HK">原稿有缺字，帶虛線的文字為推補內容。</p>':''}${bilingualPartA(q)}</div><div class="partHead"><button data-open-guide class="link next">本題拆解 · 思路圖 ${ic('map',17)}</button>${next}</div>`;
+ placePaperPhoto(q);
  }else if(activeTab==='b'){
  $('#article').innerHTML=`<div class="partHead"><h2>${q.partB}</h2><button class="soft" data-act="draw">${ic('shuffle',16)}抽一題</button></div>
  ${selectedB<0?'<p class="muted hint">選一道題查看答題思路，或抽一題限時練習。</p>':''}
