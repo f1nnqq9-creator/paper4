@@ -3,6 +3,7 @@ const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const main = $('#main'), dialog = $('#picker');
 const paths = {
+ print:'M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1',
  map:'M2 9h6v6H2zM16 3h6v6h-6zM16 15h6v6h-6zM8 12h4V6h4m-4 6v6h4',
  book:'M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15',
  case:'M4 7h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V9q0-2 2-2M8 7V4q0-1 1-1h6q1 0 1 1v3M2 12q10 4 20 0M12 13v3',
@@ -79,8 +80,8 @@ function results(list=all.filter(matches)){
  if(f.order==='az')out.sort((a,b)=>a.title.localeCompare(b.title,'en'));
  return out;
 }
-function banner(title,caption,tag='HKDSE ENGLISH LANGUAGE',art=false){
- return `<div class="hero ${art?'landscape':''}"><div><div class="eyebrow">${tag}</div><h1>${title}</h1><div class="desc">${caption}</div></div>${art?'<img src="harbour.svg" alt="">':''}</div>`;
+function banner(title,caption,tag='HKDSE ENGLISH LANGUAGE',art=false,action=''){
+ return `<div class="hero ${art?'landscape':''}"><div><div class="eyebrow">${tag}</div><h1>${title}</h1><div class="desc">${caption}</div></div>${action}${art?'<img src="harbour.svg" alt="">':''}</div>`;
 }
 function bank(practice){
  const controls={year:{},task:tasks,status:{new:'未練習',...flags}};
@@ -124,9 +125,12 @@ function refresh(){
  $('[data-act=random]').disabled=!list.length;
 }
 
+function paperButton(){
+ return `<button class="qnav-btn paper-open" data-print-paper type="button" aria-haspopup="dialog">${ic('print',16)}列印 / PDF</button>`;
+}
 function topicsPage(){
  const rows=groupNames.map(g=>[g,all.filter(q=>q.group===g)]).sort((a,b)=>b[1].length-a[1].length);
- main.innerHTML=banner('分類練習','按可共用的論點和語料分類。選一個子題，集中練習相近的試題。','BY TOPIC')+
+ main.innerHTML=banner('分類練習','按可共用的論點和語料分類。選一個子題，集中練習相近的試題。','BY TOPIC',false,paperButton())+
  `<div class="indexgrid">${rows.map(([g,set])=>`<section class="panel"><button class="wide" data-browse="${g}">${ic(groups[g],21)}${g}<span>${set.length} 套 ${ic('right',14)}</span></button><div class="bar"><div style="width:${100*set.length/rows[0][1].length}%"></div></div>${entries(topics).filter(([,t])=>t.group===g).map(([k,t])=>`<button data-browse="${k}">${t.name}<span>${set.filter(q=>q.topic===k).length}</span></button>`).join('')}</section>`).join('')}</div>`;
 }
 function report(year){
@@ -209,7 +213,7 @@ function detail(q){
  main.innerHTML=`<div class="trail"><a href="#${source}">${ic('back',17)}返回${({practice:'我的練習',notes:'考評報告',bank:'題庫'})[source]||'題庫'}</a>
  <div class="actions">${entries(flags).map(([k,v])=>`<button data-id="${q.id}" data-toggle="${k}" aria-pressed="${!!s[k]}">${ic(k,17)}<span>${k==='save'?'收藏':v}</span></button>`).join('')}</div></div>
  <div class="titleblock"><div class="eyebrow-row"><div class="eyebrow">${displayYear(q.year)}　/　${q.no}</div>
- <div class="qnav"><button class="qnav-btn" data-go="${prev?prev.id:''}" ${prev?'':'disabled'} aria-label="上一題" title="上一題">${ic('back',16)}</button><button class="qnav-btn" data-go="${next?next.id:''}" ${next?'':'disabled'} aria-label="下一題" title="下一題">${ic('arrow',16)}</button></div></div><h1 lang="en">${esc(q.title)}</h1>
+ <div class="qnav">${paperButton()}<button class="qnav-btn" data-go="${prev?prev.id:''}" ${prev?'':'disabled'} aria-label="上一題" title="上一題">${ic('back',16)}</button><button class="qnav-btn" data-go="${next?next.id:''}" ${next?'':'disabled'} aria-label="下一題" title="下一題">${ic('arrow',16)}</button></div></div><h1 lang="en">${esc(q.title)}</h1>
  <div class="desc">${q.zh}<i>·</i><button data-browse="${q.topic}">${topic.name}</button><i>·</i>${tasks[q.task]}</div></div>
  <div class="detail"><article><div class="tabs">${[['a','Part A','小組討論'],['b','Part B','個人回應'],['tips','','練習提示']].map(([k,v,n])=>`<button data-tab="${k}">${v}${v?' ':''}<span>${n}</span></button>`).join('')}</div>
  <div id="article"></div></article>
@@ -224,9 +228,9 @@ function model(question){
  return `<div class="model"><h4>${kind}題 · 60 秒練習建議</h4>${steps.map((v,i)=>`<p><b>${['0–10s','10–45s','45–60s'][i]}</b>${v}</p>`).join('')}</div>`;
 }
 let showZh=false;
-function bilingualPartA(q){
+function bilingualPartA(q,translated=showZh){
  const aHtml=q.reading||q.a, pHtml=q.p;
- if(!showZh||typeof ZH_TRANS==='undefined'||!ZH_TRANS[q.id])return `${aHtml}<section class="prompt">${pHtml}</section>`;
+ if(!translated||typeof ZH_TRANS==='undefined'||!ZH_TRANS[q.id])return `${aHtml}<section class="prompt">${pHtml}</section>`;
  const zh=ZH_TRANS[q.id], re=/<p[^>]*>[\s\S]*?<\/p>|<table[^>]*>[\s\S]*?<\/table>/g;
  const aBlocks=aHtml.match(re)||[], pBlocks=pHtml.match(re)||[];
  if(aBlocks.length+pBlocks.length!==zh.length)return `${aHtml}<section class="prompt">${pHtml}</section>`;
@@ -332,14 +336,14 @@ const paperPhotos={
  "2012pp-1.2":[["images/2012pp/1.2.webp", "Do you have a...", 96, 108, "right", "音符圖示。"]],
  "2012pp-1.3":[["images/2012pp/1.3.webp", "An American who claims that he was taken away by aliens", 162, 162, "right", "飛碟（UFO）彩色插畫圖示。"]]
 };
-function placePaperPhoto(q){
+function placePaperPhoto(q,root=document){
  const items=paperPhotos[q.id];
  if(!items)return;
- const captions=$$('.papertext > p.caption').filter(p=>/^\[Images?:[\s\S]*\]$/i.test(p.textContent.trim()));
- const tdCaps=$$('.papertext table td').filter(td=>/^\[Images?:[\s\S]*\]$/i.test(td.textContent.trim()));
+ const captions=$$('.papertext > p.caption',root).filter(p=>/^\[Images?:[\s\S]*\]$/i.test(p.textContent.trim()));
+ const tdCaps=$$('.papertext table td',root).filter(td=>/^\[Images?:[\s\S]*\]$/i.test(td.textContent.trim()));
  const normTxt=s=>s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/\s+/g,' ').trim();
- const ps=$$('.papertext > p').filter(p=>!p.classList.contains('caption')&&!p.classList.contains('heading'));
- const tds=$$('.papertext table td');
+ const ps=$$('.papertext > p',root).filter(p=>!p.classList.contains('caption')&&!p.classList.contains('heading'));
+ const tds=$$('.papertext table td',root);
  tdCaps.forEach(td=>{td.dataset.origCap=td.textContent;td.textContent=''});
  items.forEach(([file,start,width,height,side,altText],idx)=>{
   const nStart=normTxt(start);
@@ -352,7 +356,7 @@ function placePaperPhoto(q){
   img.alt=altText||(cap?cap.textContent.replace(/^\[Images?:\s*|\]$/gi,''):'').trim();
   img.lang='zh-HK';
   img.decoding='async';
-  img.loading='lazy';
+  img.loading=root===document?'lazy':'eager';
   img.onerror=()=>{
    if(cap)img.replaceWith(cap);
    else{const p=document.createElement('p');p.className='caption';p.textContent=`[Image: ${img.alt}]`;img.replaceWith(p)}
