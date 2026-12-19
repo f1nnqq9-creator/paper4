@@ -123,3 +123,64 @@
 }
 @media(max-width:350px){#paperOptions .paper-choices span{font-size:12px}}
 @media print{.hero>.paper-open{display:none}}
+/* Two print layouts share the same ranges and answer appendix. */
+#paperOptions .paper-format{margin-bottom:9px}
+.paper-scan{font-size:13px;color:var(--muted);line-height:1.5;margin:10px 0 3px}
+#paperOptions fieldset{margin-bottom:14px}
+#paperOptions .paper-name{margin-bottom:12px}
+#paperOptions .paper-bottom{margin-top:10px;padding-top:14px}
+@media(max-height:760px){
+ #paperOptions{padding:17px 19px}
+ #paperOptions fieldset{margin-bottom:10px}
+ #paperOptions legend{margin-bottom:5px}
+ .paper-choices span{padding-block:6px}
+ .paper-extra{padding-block:5px}
+}
+.exam-sheet .papertext figure.has-cap{width:27%;max-height:none;margin:0 0 .4em .9em;break-inside:avoid}
+.exam-sheet .papertext figure.has-cap img{max-height:8.8em;object-fit:contain;border-radius:0}
+.exam-sheet .papertext figure.has-cap .photo-cap{margin-top:.45em;color:#111;font:italic .82em/1.22 "Times New Roman",serif}
+.exam-sheet.ebook-ad .papertext figure.has-cap{width:36%;max-width:36%;border:1pt dashed #444;padding:.6em}
+.exam-sheet.ebook-ad .papertext figure.has-cap img{max-height:6em}
+.exam-sheet.ebook-ad .papertext figure.has-cap .photo-cap{font-style:normal;line-height:1.48}
+.exam-sheet.ebook-ad .papertext>.bullet{font-size:.92em;margin:.13em 0}
+.original-sheet{position:relative;min-height:266mm;break-inside:avoid;color:#111}
+.original-header{height:34mm;position:relative;font-family:Arial,sans-serif}
+.original-code{position:absolute;left:0;top:0;font:bold 8pt/1.16 Arial,sans-serif}
+.original-code strong{display:block;font-size:13pt;margin-top:1mm}
+.original-role{width:37mm;height:37mm;position:absolute;left:0;top:0;overflow:hidden}
+.original-role span{display:block;position:absolute;width:57mm;left:-12mm;top:14mm;transform:rotate(-45deg);text-align:center;letter-spacing:.07em;font:bold 9pt/5mm Arial,sans-serif;border-block:1pt solid #111}
+.original-title{text-align:center;padding-top:5mm;font:10pt/1.34 Arial,sans-serif}
+.original-title b{display:block;margin-top:6mm;font-size:14pt}
+.original-content{width:164mm;max-width:100%;margin:0 auto;display:flow-root}
+.original-scan{display:block;width:100%;height:auto}
+.original-content .exam-b{padding:0;margin:1.3em 0 0;border:none}
+.original-content .exam-b h2,.original-instructions b{font:bold 1em/1.2 Arial,sans-serif;margin:0}
+.original-content .exam-b ol{padding-left:1.4em;margin:.46em 0 0}
+.original-content .exam-b li{margin:.39em 0 0;padding-left:.7em;line-height:1.22}
+.original-instructions p{font-style:italic;line-height:1.22;margin:.35em 0 1.15em}
+.original-instructions:last-child{margin-top:1.3em}
+.original-instructions:last-child p{margin-bottom:0}
+.original-foot{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;font:8pt/1.3 Arial,sans-serif;letter-spacing:.055em}
+.original-foot span{border:1px solid #444;padding:1mm 4mm;font-weight:bold}
+.survey-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em 1em}
+.survey-tables>div{break-inside:avoid}
+.exam-sheet .papertext .survey-tables .heading{text-align:left;font-size:1em}
+.exam-sheet .papertext .survey-tables td{padding:.15em .4em}
+.exam-sheet .papertext .survey-tables .zh-line{margin:.1em 0;padding-left:.35em}
+.exam-sheet .papertext .survey-tables table{margin:.18em 0}
+.exam-sheet .papertext .survey-tables .scroll-table{margin:0}
+.exam-head .paper-topic,.original-title .paper-topic{color:#222;font:500 9pt/1.3 "PingFang HK","Microsoft JhengHei",Arial,sans-serif;letter-spacing:0}
+.original-title{padding-top:3mm}
+.original-title b{margin-top:3.5mm}
+.original-title .paper-topic{display:block;margin-top:2mm}
+.exam-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65em 1em;margin:.6em 0}
+.exam-sheet .exam-photos .exam-pair img.paper-photo,.exam-sheet .exam-strip img.paper-photo{display:block;float:none;width:100%;max-width:100%;height:6.3em;max-height:none;margin:0 auto .4em;object-fit:contain}
+.exam-sheet .exam-photos .exam-pair p{font-size:.92em;line-height:1.25}
+.exam-sheet[data-question="2015-6.2"] .exam-photos{text-align:center}
+.exam-strip{display:flex;gap:.5em;align-items:center;justify-content:center;margin:.4em 0}
+.exam-sheet .papertext .exam-strip figure.has-cap{float:none;max-height:none;margin:0;width:40%;text-align:center}
+.exam-sheet .papertext .exam-strip figure img{max-height:6em}
+/* Caption text already appears in the table or directly under the photo. */
+.exam-sheet img[src$="2013/2.3-b.webp"]{clip-path:inset(0 0 13% 0)}
+.exam-sheet img[src$="2015/6.2-c.webp"]{clip-path:inset(0 0 12% 0)}
+.exam-sheet .exam-strip img.paper-photo{width:auto;min-width:0}

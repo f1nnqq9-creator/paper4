@@ -14,7 +14,7 @@
   `<label><input type="radio" name="${name}" value="${value}" ${i?'':'checked'}><span>${label}${info?`<small>${info}</small>`:''}</span></label>`).join('')}</div>`;
  const yearList=y=>questions.filter(q=>q.year===y).sort((a,b)=>a.no.localeCompare(b.no,'en',{numeric:true}));
  // The browser adds the .pdf extension when saving the print job.
- function paperTitle(list,{scope,topic,exam,zh,guide}){
+ function paperTitle(list,{scope,topic,exam,zh,guide,original}){
   const first=list[0],last=list[list.length-1];
   const year=displayYear(first.year);
   let label;
@@ -22,7 +22,7 @@
   else if(scope==='year')label=`${year} 全年 ${list.length}套`;
   else if(list.length===1)label=`${year} ${first.no} ${first.zh||first.title}`;
   else label=`${year} ${first.no}–${last.no}`;
-  const parts=[label,`DSE P4 ${exam?'考官卷':'考生卷'}`,zh&&'中英對照',guide&&'附題解'];
+  const parts=[label,`DSE P4 ${exam?'考官卷':'考生卷'}`,original&&'原卷排版',zh&&'中英對照',guide&&'附題解'];
   return parts.filter(Boolean).join(' - ').replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim();
  }
  function openPaper(q){
@@ -43,9 +43,13 @@
    <fieldset><legend>試卷內容</legend>
     ${choices('edition',[['exam','考官卷','Part A + B'],['student','考生卷','Part A']])}
    </fieldset>
+   <fieldset class="paper-format"><legend>排版</legend>
+    ${choices('layout',[['practice','練習版'],['original','原卷版']])}
+   </fieldset>
    <label class="paper-extra"><input type="checkbox" name="bilingual">Part A 中文逐行對照</label>
+   <p class="paper-scan" hidden>保留 Part A 原卷圖文，重排頁首及 Part B。練習版可加中文。</p>
    <label class="paper-extra"><input type="checkbox" name="guided">附上題解與方向</label>
-   <p class="paper-note" hidden>各題的構思方向及英文示範會集中放在試卷之後。</p>
+   <p class="paper-note" hidden></p>
    <div class="paper-bottom"><strong role="status"></strong>
     <button class="primary" type="submit">${ic('print')}列印 / PDF</button></div>
    <p class="paper-help">在列印視窗選「另存為 PDF」。建議使用 A4，關閉頁首和頁尾。</p>
@@ -84,7 +88,8 @@
   }
   const settings=()=>({
    scope:c.scope.value,topic:topics[c.printTopic.value]?.name||c.printGroup.value,
-   exam:c.edition.value==='exam',zh:c.bilingual.checked,guide:c.guided.checked
+   exam:c.edition.value==='exam',original:c.layout.value==='original',
+   zh:c.layout.value==='practice'&&c.bilingual.checked,guide:c.guided.checked
   });
   loadTopics(q?.topic||f.topic);
   function loadYear(){
@@ -103,7 +108,10 @@
    return list.slice(+c.fromNo.value,+c.toNo.value+1);
   }
   function update(){
-   const byTopic=c.scope.value==='topic';
+   const byTopic=c.scope.value==='topic',opt=settings();
+   c.bilingual.parentElement.hidden=opt.original;
+   $('.paper-scan',form).hidden=!opt.original;
+   $('.paper-scan',form).textContent=(opt.exam?'保留 Part A 原卷圖文，重排頁首及 Part B。':'保留原卷 Part A 圖文，另附考生指示。')+'練習版可加中文。';
    fields.hidden=byTopic||c.scope.value==='one';
    topicFields.hidden=!byTopic;
    fields.classList.toggle('range',c.scope.value==='range');
@@ -115,10 +123,10 @@
     $('summary',details).textContent=`查看所選題目（${list.length} 套）`;
     $('div',details).innerHTML=list.map(x=>`<p><span>${displayYear(x.year)} · ${x.no}</span>${esc(x.zh)}</p>`).join('');
    }
-   subtitle.textContent=list.length?paperTitle(list,settings())+'.pdf':'按主題選取歷屆試題，由新至舊排列。';
+   subtitle.textContent=list.length?paperTitle(list,opt)+'.pdf':'按主題選取歷屆試題，由新至舊排列。';
    copy.hidden=!list.length;
    copy.textContent='複製檔名';
-   $('.paper-note',form).textContent=c.edition.value==='exam'?'題解另附於卷末，每套含 Part A 構思及 Part B 八題範答。':'卷末另附 Part A 構思及示範發言，不含 Part B。';
+   $('.paper-note',form).textContent=c.edition.value==='exam'?'每套試題後緊接 Part A 構思及 Part B 八題範答。':'每套試題後緊接 Part A 構思及示範發言，不含 Part B。';
    summary.textContent=list.length?`${byTopic?'歷屆':displayYear(list[0].year)} · ${list.length} 套試題`:'請先選擇主題';
    submit.disabled=!list.length;
   }
@@ -144,7 +152,9 @@
    lock(true);
    summary.textContent='正在排版…';
    try{
-    await prepare(list,options,ticket);
+    await prepare(list,options,ticket,n=>{
+     if(ticket===job)summary.textContent=`載入原卷 ${n} / ${list.length}`;
+    });
     if(ticket!==job||!box.open)return;
     oldTitle=document.title;
     document.title=paperTitle(list,options);
@@ -160,7 +170,7 @@
     cleanup();
     if(!box.open)box.showModal();
     lock(false);
-    summary.textContent='未能準備試卷，請重試。';
+    summary.textContent=options.original?'未能載入原卷，請重試或選練習版。':'未能載入試題，請檢查網絡後重試。';
     console.error(err);
    }
   };
@@ -191,19 +201,73 @@
  });
  document.addEventListener('click',e=>{if(e.target.closest('[data-print-paper]'))openPaper(current)});
 
+ function topicLine(q){
+  return `<span class="paper-topic" lang="zh-HK">${esc(q.group)}　›　${esc(topics[q.topic].name)}</span>`;
+ }
  function sheet(q,kind,label){
   const el=document.createElement('section');
   el.className='exam-sheet '+kind;
   el.dataset.question=q.id;
   el.lang='en';
-  el.innerHTML=`<div class="exam-head"><div><b>HKDSE</b>　ENGLISH LANGUAGE　/　PAPER 4</div><span>${label}</span><strong>${displayYear(q.year)}　${q.no}</strong></div>`;
+  el.innerHTML=`<div class="exam-head"><div><b>HKDSE P4</b>　${topicLine(q)}</div><span>${label}</span><strong>${displayYear(q.year)}　${q.no}</strong></div>`;
   return el;
+ }
+ function originalSheet(q,opt){
+  const el=document.createElement('section');
+  el.className='exam-sheet exam-question original-sheet';
+  el.dataset.question=q.id;
+  el.lang='en';
+  const year=displayYear(q.year);
+  el.innerHTML=`<div class="original-header">
+   <div class="original-code">${year}<br>ENG LANG<br>PAPER 4<strong>${q.no}</strong></div>
+   <div class="original-role"><span>${opt.exam?'EXAMINER':'CANDIDATE'}</span></div>
+   <div class="original-title">HONG KONG DIPLOMA OF SECONDARY EDUCATION<br>EXAMINATION　${year}
+    <b>ENGLISH LANGUAGE　 PAPER 4</b>${topicLine(q)}</div>
+  </div>
+  <div class="original-content">
+   ${opt.exam?'':`<div class="original-instructions"><b>GENERAL INSTRUCTIONS</b>
+    <p>You have 10 minutes to prepare for Part A. The discussion lasts 8 minutes for a group of four or 6 minutes for a group of three. You may make notes on a separate sheet of paper.</p></div>`}
+   <img class="original-scan" alt="${esc(q.partA)} — ${esc(q.title)}">
+   ${opt.exam?`<div class="exam-b"><h2>${esc(q.partB)}</h2><ol>${q.b.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:
+   `<div class="original-instructions"><b>${esc(q.partB)}</b><p>The examiner will ask you one or more questions based on Part A. You will have up to 1 minute to respond.</p></div>`}
+  </div>
+  <div class="original-foot">HKDSE　${year}　·　${q.no}<span>PRACTICE COPY</span></div>`;
+  return el;
+ }
+ // Only the selected Part A pages are requested, in small batches.
+ async function loadOriginals(list,pages,ticket,progress){
+  let cursor=0,done=0;
+  async function load(){
+   while(cursor<list.length&&ticket===job){
+    const i=cursor++,q=list[i],img=$('.original-scan',pages[i]);
+    img.src=`facsimile/${q.year}/${q.no}.webp`;
+    await img.decode();
+    if(!img.naturalWidth)throw new Error(q.id);
+    progress(++done);
+   }
+  }
+  await Promise.all(Array.from({length:Math.min(4,list.length)},load));
  }
  function question(q,opt){
   const el=sheet(q,'exam-question',opt.exam?'EXAMINER':'CANDIDATE');
   el.insertAdjacentHTML('beforeend',`<div class="papertext"><h2>${esc(q.partA)}</h2>${bilingualPartA(q,opt.zh)}</div>
    ${opt.exam?`<div class="exam-b"><h2>${esc(q.partB)}</h2><ol>${q.b.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:''}`);
   placePaperPhoto(q,el);
+  if(q.id==='2014-6.2')el.classList.add('ebook-ad');
+  // The four short survey tables sit side by side beneath the wider first table.
+  if(q.id==='2013-8.1'){
+   const titles=$$('.papertext > .heading',el).slice(1);
+   const grid=document.createElement('div');
+   grid.className='survey-tables';
+   titles[0].before(grid);
+   for(const title of titles){
+    const group=document.createElement('div');
+    const block=[title];
+    for(let n=title.nextElementSibling;n&&!n.matches('.heading,.prompt');n=n.nextElementSibling)block.push(n);
+    group.append(...block);
+    grid.append(group);
+   }
+  }
   // A second floated photo must never drift to a later paragraph.
   for(const img of $$('.papertext > img.clear',el)){
    const text=img.nextElementSibling;
@@ -219,18 +283,39 @@
    const numbered=cap.textContent.match(/^\[Image (\d+):/i);
    if(numbered&&$$('img.paper-photo',el)[Number(numbered[1])-1])cap.remove();
   }
-  // Two missing illustrations only have Chinese source descriptions.
-  const descriptions={'2018-4.1':'[Photo: Music producer Mark Lui seated in an armchair.]',
-   '2019-5.2':'[Photo: A modern university campus building.]'};
-  const cap=$('.papertext > p.caption',el);
-  if(!opt.zh&&descriptions[q.id]&&cap?.textContent.startsWith('[Image:'))cap.textContent=descriptions[q.id];
+  // Keep photo comparisons in source order, including their individual captions.
+  if(['2017-7.2','2015-6.2','2024-7.1'].includes(q.id)){
+   const pairs=$$('.exam-pair',el);
+   const grid=document.createElement('div');
+   grid.className='exam-photos';
+   pairs[0]?.before(grid);
+   for(const pair of pairs){
+    grid.append(pair);
+    $('p',pair).classList.remove('bullet');
+   }
+  }
+  if(q.id==='2014-8.1'||q.id==='2019-7.2'){
+   const photos=$$('.papertext > figure,.exam-pair img',el);
+   const row=document.createElement('div');
+   row.className='exam-strip';
+   const first=$('.exam-pair,.papertext > figure',el);
+   if(q.id==='2014-8.1')first.after(row);
+   else first.before(row);
+   row.append(...photos);
+  }
+  if(q.id==='2013-10.1'){
+   const table=$('.scroll-table table',el);
+   // The gadget names are captions directly under the photographs.
+   const heading=table.rows[0],photos=table.rows[1];
+   heading.before(photos);
+  }
   // Compact runs of short contents entries or survey results, preserving reading order.
   if(!opt.zh){
    for(const first of $$('.papertext > .bullet',el)){
     if(first.parentNode.classList.contains('exam-list'))continue;
     const run=[];
     for(let n=first;n?.matches('.bullet')&&n.textContent.length<48&&!n.querySelector('strong')&&n.className===first.className;n=n.nextElementSibling)run.push(n);
-    if(run.length<3)continue;
+    if(run.length<3||q.id==='2014-6.2')continue;
     const cols=document.createElement('div');
     cols.className='exam-list';
     first.before(cols);
@@ -281,6 +366,16 @@
   return false;
  }
  function paginate(el,limit){
+  if(el.classList.contains('original-sheet')){
+   const content=$('.original-content',el);
+   const room=limit-$('.original-header',el).offsetHeight-$('.original-foot',el).offsetHeight-8;
+   for(let width=164;width>=136;width-=2){
+    content.style.width=width+'mm';
+    content.style.fontSize=(width/164*10.8)+'pt';
+    if(content.offsetHeight<=room)break;
+   }
+   return;
+  }
   if(el.classList.contains('exam-guide')){
    sizePage(el,limit,10,12);
    return;
@@ -297,7 +392,8 @@
   el.after(next);
   // Keep each translation with its original and each photo with its paragraph.
   const source=$('.papertext',el);
-  while(!sizePage(el,limit,10.5,12)&&source.children.length>2){
+  const minSize=source.querySelector(".survey-tables")?10:10.5;
+  while(!sizePage(el,limit,minSize,12)&&source.children.length>2){
    const last=source.lastElementChild;
    let start=last;
    if(start.matches('.zh-line'))start=start.previousElementSibling;
@@ -309,14 +405,19 @@
   }
   sizePage(next,limit,10,12);
  }
- async function prepare(list,opt,ticket){
-  const pages=list.map(q=>question(q,opt));
-  if(opt.guide)pages.push(...list.flatMap(q=>guidance(q,opt)));
+ async function prepare(list,opt,ticket,progress){
+  const questionsOnly=list.map(q=>opt.original?originalSheet(q,opt):question(q,opt));
+  if(opt.original){
+   await loadOriginals(list,questionsOnly,ticket,progress);
+   if(ticket!==job)return;
+  }
+  // paginate() inserts continuation pages immediately after their own question.
+  const pages=opt.guide?list.flatMap((q,i)=>[questionsOnly[i],...guidance(q,opt)]):questionsOnly;
   const ruler=document.createElement('div');
   ruler.style.height='267mm';
   output.replaceChildren(ruler,...pages);
-  const photos=$$('img',output);
-  await Promise.all([document.fonts.ready,...photos.map(img=>img.decode().catch(()=>{}))]);
+  const photos=opt.original?[]:$$('img',output);
+  await Promise.all([document.fonts.ready,...photos.map(img=>img.decode().catch(error=>{if(!img.naturalWidth)throw error}))]);
   if(ticket!==job)return;
   const limit=ruler.offsetHeight;
   ruler.remove();

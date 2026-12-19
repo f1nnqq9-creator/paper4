@@ -240,6 +240,8 @@ function bilingualPartA(q,translated=showZh){
 }
 // Place each scan beside its original paragraph after aligning bilingual text.
 const paperPhotos={
+ "2018-4.1":[["images/2018/4.1.webp","I would have to say that the industry",639,424,"right","音樂監製雷頌德坐在扶手椅上。"]],
+ "2019-5.2":[["images/2019/5.2.webp","HKUST President Wei Shyy",581,329,"right","大學校園建築。"]],
  '2026-1.1':[['images/2026/1.1.webp','Two years ago,',454,264,'right','']],
  '2026-2.1':[['images/2026/2.1.webp','The matcha revolution',387,260,'right','']],
  '2026-5.3':[['images/2026/5.3.webp','A desk in the co-working space',554,353,'right','']],
@@ -289,7 +291,7 @@ const paperPhotos={
  "2019-2.2":[["images/2019/2.2.webp", "Are your children always on their phones", 234, 234, "left", "Apple Screen Time Control 沙漏圖示。"]],
  "2019-4.1":[["images/2019/4.1.webp", "I disagree with Peter Lok's logic", 348, 240, "right", "升降機內「關門」按鈕特寫照片。"]],
  "2019-6.3":[["images/2019/6.3.webp", "The next time you are standing at the top", 435, 339, "left", "一名男子在懸崖邊自拍的剪影照片。"]],
- "2019-7.2":[["images/2019/7.2-a.webp", "E-payment is becoming ever more popular", 318, 219, "left", "傳統紙質利是封照片。"], ["images/2019/7.2-b.webp", "Although technology definitely enhances", 321, 216, "right", "手機電子利是介面照片。"]],
+ "2019-7.2":[["images/2019/7.2-a.webp", "E-payment is becoming ever more popular", 318, 219, "left", "傳統紙質利是封照片。","Old lai see"], ["images/2019/7.2-b.webp", "Although technology definitely enhances", 321, 216, "right", "手機電子利是介面照片。","New lai see"]],
  "2019-7.3":[["images/2019/7.3.webp", "Announcing the report, Leslie Tang", 819, 318, "block", "「Table 1 Gini co-efficient for five countries and regions」堅尼系數柱狀圖。"]],
  "2019-8.1":[["images/2019/8.1.webp", "Co-living is the latest trend", 330, 435, "left", "共居住宅大廈外觀照片。"]],
  "2019-8.2":[["images/2019/8.2.webp", "We all know that Hong Kong has a housing crisis,", 438, 297, "left", "無家者在快餐店內過夜睡覺的照片。"]],
@@ -377,6 +379,8 @@ function placePaperPhoto(q,root=document){
   img.src=file;
   if(cap)cap.remove();
   if(paragraph)paragraph.before(node);
+  else if(tdCaps[idx])tdCaps[idx].append(node);
+  else if(q.id==='2013-2.3')td.append(node);
   else td.prepend(node);
  });
 }
