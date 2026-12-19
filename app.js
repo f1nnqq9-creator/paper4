@@ -204,9 +204,12 @@ function renderClock(){
 function detail(q){
  current=q;activeTab='a';selectedB=-1;newClock('prep');
  const topic=topics[q.topic], s=state(q.id);
+ const r=results(), navList=r.some(x=>x.id===q.id)?r:all;
+ const idx=navList.findIndex(x=>x.id===q.id), prev=idx>0?navList[idx-1]:null, next=idx>=0&&idx<navList.length-1?navList[idx+1]:null;
  main.innerHTML=`<div class="trail"><a href="#${source}">${ic('back',17)}返回${({practice:'我的練習',notes:'考評報告',bank:'題庫'})[source]||'題庫'}</a>
  <div class="actions">${entries(flags).map(([k,v])=>`<button data-id="${q.id}" data-toggle="${k}" aria-pressed="${!!s[k]}">${ic(k,17)}<span>${k==='save'?'收藏':v}</span></button>`).join('')}</div></div>
- <div class="titleblock"><div class="eyebrow">${displayYear(q.year)}　/　${q.no}</div><h1 lang="en">${esc(q.title)}</h1>
+ <div class="titleblock"><div class="eyebrow-row"><div class="eyebrow">${displayYear(q.year)}　/　${q.no}</div>
+ <div class="qnav"><button class="qnav-btn" data-go="${prev?prev.id:''}" ${prev?'':'disabled'} aria-label="上一題" title="上一題">${ic('back',16)}</button><button class="qnav-btn" data-go="${next?next.id:''}" ${next?'':'disabled'} aria-label="下一題" title="下一題">${ic('arrow',16)}</button></div></div><h1 lang="en">${esc(q.title)}</h1>
  <div class="desc">${q.zh}<i>·</i><button data-browse="${q.topic}">${topic.name}</button><i>·</i>${tasks[q.task]}</div></div>
  <div class="detail"><article><div class="tabs">${[['a','Part A','小組討論'],['b','Part B','個人回應'],['tips','','練習提示']].map(([k,v,n])=>`<button data-tab="${k}">${v}${v?' ':''}<span>${n}</span></button>`).join('')}</div>
  <div id="article"></div></article>
@@ -465,7 +468,8 @@ document.addEventListener('click',e=>{
   if(clock.end){tick();clock.end=0}
   else {if(!clock.left)clock.left=clock.duration;clock.end=Date.now()+clock.left}
   renderClock();
- }else if(b.hash==='#bank'&&page==='bank')browse({});
+ }else if(d.go){location.hash='q/'+d.go}
+ else if(b.hash==='#bank'&&page==='bank')browse({});
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&$('#search')&&!/input|select/i.test(e.target.tagName)&&!e.metaKey&&!e.ctrlKey){

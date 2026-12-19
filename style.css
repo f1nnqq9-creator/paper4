@@ -128,6 +128,11 @@ details[open] summary svg,.selected button>svg{transform:rotate(180deg)}
 .actions{gap:8px}
 .actions button{padding:8px 12px;border-radius:9px;gap:6px}
 .actions [aria-pressed=true]{background:var(--pale)}
+.eyebrow-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qnav{display:inline-flex;align-items:center;gap:6px}
+.qnav-btn{width:32px;height:32px;padding:0;justify-content:center;border-radius:8px;border:1px solid var(--line);color:var(--muted);background:transparent}
+.qnav-btn:hover:not(:disabled){background:var(--tint);color:var(--blue);border-color:var(--blue)}
+.qnav-btn:disabled{opacity:.3;pointer-events:none}
 .titleblock{padding:36px 0 40px}
 .titleblock h1{font-size:36px;max-width:910px;margin:12px 0}
 .detail{display:grid;grid-template-columns:minmax(0,1fr) 266px;gap:8%;scroll-margin-top:20px;align-items:start}
@@ -201,7 +206,7 @@ footer.wrap{font-size:11px;gap:14px;margin-top:42px;flex-wrap:wrap}.trail{font-s
 .wrap{width:calc(100% - 26px)}.toolbar:has([name=status]){gap:5px}.toolbar:has([name=status]) select{font-size:11px;padding-left:5px;padding-right:13px}.toolbar .select svg{right:3px;width:11px}.toolbar .primary svg{display:none}.tabs{gap:14px}.tabs button{font-size:13px}.trail{font-size:12px}.actions button{padding:6px 4px}.landscape img{width:41%}.listtitle .small{font-size:11px}.tools #timer{padding:10px 8px}.tools .clockButtons .primary{padding:0 6px}.tools .timing>svg{display:none}.paper{min-width:43px;padding-right:6px}.question{gap:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{header,footer,.actions,.toolbar,#side,.tools,.tabs,.trail,.next,.more,.partHead button{display:none!important}.detail{display:block}.wrap{width:100%}.papertext{font-size:12pt}.titleblock{padding:0 0 20px}}
+@media print{header,footer,.actions,.qnav,.toolbar,#side,.tools,.tabs,.trail,.next,.more,.partHead button{display:none!important}.detail{display:block}.wrap{width:100%}.papertext{font-size:12pt}.titleblock{padding:0 0 20px}}
 
 .papertext ins{text-decoration:underline dotted var(--faint);text-underline-offset:4px;text-decoration-thickness:1px}
 .papertext .edited{font-size:13px;color:var(--muted);border-left:2px solid var(--edge);padding-left:10px}
