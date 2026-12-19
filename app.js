@@ -276,8 +276,8 @@ const paperPhotos={
  "2023-1.2":[["images/2023/1.2.webp", "While this is good news for movie streaming services,", 423, 321, "right", "電影院（MOVIE MOVIE）入口外觀照片。"]],
  "2023-2.1":[["images/2023/2.1.webp", "Associate professor Kristen Knutson", 390, 351, "right", "插圖「Early Birds VS. Night Owls」，左邊白天小鳥，右邊黑夜貓頭鷹。"]],
  "2023-2.3":[["images/2023/2.3-a.webp", "Scenic flights take off from the roof", 315, 264, "left", "直升機飛越香港高樓照片。"], ["images/2023/2.3-b.webp", "If hanging off rocks and flying over the water", 228, 240, "right", "一名女子進行高空滑索（zip-lining）的照片。"]],
- "2023-3.2":[["images/2023/3.2.webp", "During the entire cleaning time,", 477, 345, "right", "日本學生在走廊集體清潔（soji）的照片。"]],
- "2023-3.3":[["images/2023/3.3.webp", "\"I was suffering from depression,", 516, 300, "right", "長者在園藝治療中打理植物的照片。"]],
+ "2023-3.2":[["images/2023/3.2.webp", "During the entire cleaning time,", 477, 345, "right", "日本學生在走廊集體清潔（soji）的照片。", "Japanese students cleaning during the collective cleaning time, <em>soji</em>."]],
+ "2023-3.3":[["images/2023/3.3.webp", "\"I was suffering from depression,", 516, 300, "right", "長者在園藝治療中打理植物的照片。", "Horticultural therapy, or gardening, as a way of healing, can benefit many people."]],
  "2023-5.2":[["images/2023/5.2.webp", "For decades, when newspapers dominated", 504, 369, "right", "Carousell 三位創辦人站在品牌標誌前的合照。"]],
  "2023-5.3":[["images/2023/5.3.webp", "From this month onwards, we are offering", 453, 306, "right", "一名女子在家中透過筆記型電腦進行線上瑜伽課的照片。"]],
  "2023-6.1":[["images/2023/6.1-a.webp", "The Super Bowl is the championship game", 354, 351, "right", "Doritos 超級碗廣告截圖，一名穿牛仔裝的小孩騎在大狗背上。"], ["images/2023/6.1-b.webp", "The winning ad showed how Super Bowl", 480, 342, "left", "Doritos 超級碗廣告另一個畫面，小孩用繩套住零食袋。"]],
@@ -315,14 +315,14 @@ const paperPhotos={
  "2015-6.2":[["images/2015/6.2-a.webp", "old tyres → Chair", 174, 204, "left", "用舊輪胎升級再造而成的座椅照片。"], ["images/2015/6.2-b.webp", "old t-shirts → Cat tent", 306, 279, "right", "用舊 T 恤升級再造而成的貓咪帳篷照片。"], ["images/2015/6.2-c.webp", "old books → Book lamp stand", 213, 288, "left", "用舊書本升級再造而成的檯燈座照片。"]],
  "2015-6.3":[["images/2015/6.3.webp", "A recent survey has shown", 258, 147, "right", "女學生在實驗室進行科學實驗的照片。"]],
  "2015-7.1":[["images/2015/7.1.webp", "Take a cane and follow your blind guide", 375, 252, "right", "黑暗中對話體驗館活動照片。"]],
- "2015-9.2":[["images/2015/9.2.webp", "Many people know when they've been sitting", 219, 336, "right", "站立式書桌（standing desk）使用姿勢示意圖。"]],
+ "2015-9.2":[["images/2015/9.2.webp", "Many people know when they've been sitting", 219, 336, "right", "站立式書桌（standing desk）使用姿勢示意圖。", "A standing desk"]],
  "2014-1.2":[["images/2014/1.2.webp", "The Airport Ambassadors' duties include:", 267, 219, "right", "香港國際機場大使協助旅客的照片。"]],
  "2014-2.1":[["images/2014/2.1.webp", "\"We take pictures of things that are important", 504, 384, "right", "三名年輕人在餐廳座位用手機拍攝食物的照片。"]],
  "2014-2.2":[["images/2014/2.2.webp", "Street culture - seen in the likes of", 483, 297, "right", "一名年輕人在廣場跳街舞（breakdance）而旁人圍觀的照片。"]],
  "2014-2.3":[["images/2014/2.3.webp", "Switzerland is home to one of the world's", 357, 240, "right", "瑞士阿爾卑斯山區與湖泊風景照片。"]],
  "2014-3.3":[["images/2014/3.3.webp", "The government is going ahead", 333, 306, "right", "中環海濱摩天輪與維港高樓景觀照片。"]],
  "2014-4.2":[["images/2014/4.2.webp", "Using coupons has become very popular", 438, 201, "right", "一疊超市優惠券（coupons）照片。"]],
- "2014-6.2":[["images/2014/6.2.webp", "Save up to 60% with e-textbooks.", 303, 177, "right", "平板電腦顯示電子課本頁面的照片。"]],
+ "2014-6.2":[["images/2014/6.2.webp", "Pages identical to print textbook", 303, 177, "right", "平板電腦顯示電子課本頁面的照片。", "Save up to 60% with e-textbooks.<br>Save more with subscription packs."]],
  "2014-8.1":[["images/2014/8.1-a.webp", "If you thought that only the Americans", 309, 237, "left", "巨型日式料理（大盛 ohmori）照片 1。"], ["images/2014/8.1-b.webp", "One of Japan's largest web forums", 285, 237, "right", "巨型日式料理（大盛 ohmori）照片 2。"], ["images/2014/8.1-c.webp", "Many restaurants are now cashing in", 612, 249, "left", "巨型日式料理（大盛 ohmori）照片 3 及 4。"]],
  "2013-2.3":[["images/2013/2.3-a.webp", "Duck eggs are buried in clay,", 207, 186, "block", "皮蛋（Thousand-year-old eggs）照片。"], ["images/2013/2.3-b.webp", "These wrinkled, claw-like chicken feet", 315, 270, "block", "鳳爪（Chicken feet）照片。"], ["images/2013/2.3-c.webp", "You'd think sea slugs", 216, 222, "block", "海參（Sea slugs）照片。"], ["images/2013/2.3-d.webp", "Turtles are boiled for up to twelve hours,", 264, 147, "block", "龜苓膏（Turtle jelly）照片。"]],
  "2013-6.1":[["images/2013/6.1.webp", "The future is now. Robots to clean,", 270, 270, "right", "家用機械人使用吸塵機的插畫。"]],
@@ -345,26 +345,39 @@ function placePaperPhoto(q,root=document){
  const ps=$$('.papertext > p',root).filter(p=>!p.classList.contains('caption')&&!p.classList.contains('heading'));
  const tds=$$('.papertext table td',root);
  tdCaps.forEach(td=>{td.dataset.origCap=td.textContent;td.textContent=''});
- items.forEach(([file,start,width,height,side,altText],idx)=>{
+ items.forEach(([file,start,width,height,side,altText,figCap],idx)=>{
   const nStart=normTxt(start);
   const paragraph=ps.find(p=>normTxt(p.textContent).startsWith(nStart));
   const td=!paragraph?tds.find(c=>normTxt(c.textContent).startsWith(nStart)):null;
   if(!paragraph&&!td)return;
   const cap=captions[idx]||null;
   const img=new Image(width,height);
-  img.className='paper-photo'+(side==='left'?' left':side==='block'?' block':'')+(items.length>1?' clear':'');
+  const cls='paper-photo'+(side==='left'?' left':side==='block'?' block':'')+(items.length>1?' clear':'');
   img.alt=altText||(cap?cap.textContent.replace(/^\[Images?:\s*|\]$/gi,''):'').trim();
   img.lang='zh-HK';
   img.decoding='async';
   img.loading=root===document?'lazy':'eager';
+  let node=img;
+  if(figCap){
+   const fig=document.createElement('figure');
+   fig.className=cls+' has-cap';
+   const fc=document.createElement('figcaption');
+   fc.className='photo-cap';
+   fc.lang='en';
+   fc.innerHTML=figCap;
+   fig.append(img,fc);
+   node=fig;
+  }else{
+   img.className=cls;
+  }
   img.onerror=()=>{
-   if(cap)img.replaceWith(cap);
-   else{const p=document.createElement('p');p.className='caption';p.textContent=`[Image: ${img.alt}]`;img.replaceWith(p)}
+   if(cap)node.replaceWith(cap);
+   else{const p=document.createElement('p');p.className='caption';p.textContent=`[Image: ${img.alt}]`;node.replaceWith(p)}
   };
   img.src=file;
   if(cap)cap.remove();
-  if(paragraph)paragraph.before(img);
-  else td.prepend(img);
+  if(paragraph)paragraph.before(node);
+  else td.prepend(node);
  });
 }
 function renderTab(){
