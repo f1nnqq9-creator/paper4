@@ -169,7 +169,7 @@ function jumpToPart(id){
 function aboutPage(){
  main.innerHTML=banner('資料來源與使用說明','HKDSE English Language · Paper 4 Speaking','ABOUT')+
  `<div class="reading copy"><h2>試題範圍</h2><p>2012 至 2019 年及 2023 至 2026 年共 ${total-3} 套，另有 2012 PP 三套練習卷。根據所提供的考評報告，2020 至 2022 年口試取消。</p>
- <p>英文題文保留原有用字及缺字註記。2025 及 2026 年有配圖的題目附上試卷原圖，其餘年份保留文字圖說。2024 年 1.2 及 7.3 有原檔註解。Part A 題目頁另設「中文逐行對照」按鍵，可一鍵顯示或隱藏對應的繁體中文翻譯。</p>
+ <p>英文題文保留原有用字及缺字註記。2012 至 2026 年各份試卷有配圖的題目均附上試卷原圖，僅保留必要的文字圖說。2024 年 1.2 及 7.3 有原檔註解。Part A 題目頁另設「中文逐行對照」按鍵，可一鍵顯示或隱藏對應的繁體中文翻譯。</p>
  <h2>怎樣練習</h2><p>可搜尋英文材料、個人回應題、中文主題詞或「2026 1.1」。隨機抽題只會從目前的篩選結果中抽取。每套試題歸入一個主題和一個子題，題型按主要討論任務歸類。分類練習的橫條以收錄最多的類別為基準。</p>
  <p>先用 10 分鐘閱讀材料和記關鍵字，再進行 8 分鐘小組討論（三人組用 6 分鐘）。在 Part B 可隨機抽一道問題，練習最多一分鐘的個人回應。可在「練習提示」查看建議；選取個人回應題會顯示相應的練習框架。時間分段僅供練習參考。</p>
  <p>在「練習提示」打開思路圖，依次審題、提出觀點、回應追問和試講。示範句可以改寫後存進<a href="#studio" class="link">武器庫</a>。按口試場景選實戰戰術，按題目找詞彙，或到<a class="link" href="#studio/library">素材庫</a>搜尋完整分類。在「我的句庫」列印或另存 PDF。下載備份可將句庫帶到另一部裝置或另一個網址，匯入時會合併相同內容。</p>
@@ -228,7 +228,7 @@ function bilingualPartA(q){
  const aBlocks=aHtml.match(re)||[], pBlocks=pHtml.match(re)||[];
  if(aBlocks.length+pBlocks.length!==zh.length)return `${aHtml}<section class="prompt">${pHtml}</section>`;
  let i=0;
- const interleave=blocks=>blocks.map(b=>{const t=zh[i++];return t?`${b}<div class="zh-line" lang="zh-HK">${t}</div>`:b;}).join('\n');
+ const interleave=blocks=>blocks.map(b=>{const w=b.startsWith('<table')?`<div class="scroll-table" tabindex="0">${b}</div>`:b;const t=zh[i++];return t?`${w}<div class="zh-line" lang="zh-HK">${t}</div>`:w;}).join('\n');
  return `${interleave(aBlocks)}<section class="prompt">${interleave(pBlocks)}</section>`;
 }
 // Place each scan beside its original paragraph after aligning bilingual text.
@@ -254,20 +254,98 @@ const paperPhotos={
  '2025-8.2':[
   ['images/2025/8.2-a.webp','In 1985, a little Italian plumber',504,432,'left','經典電子遊戲《Super Mario Bros》第一關（WORLD 1-1）遊戲畫面截圖。'],
   ['images/2025/8.2-b.webp','At the time, video games were usually created',392,473,'right','跳躍中的瑪利歐（Mario）立體人物插畫。']
- ]
+ ],
+ "2024-1.1":[["images/2024/1.1-a.webp", "Can't afford a trip to Paris", 516, 264, "left", "大批遊客在羅浮宮舉起手機拍攝《蒙娜麗莎》的照片。"], ["images/2024/1.1-b.webp", "With just a few mouse clicks,", 369, 306, "right", "線上網頁畫面「5 Things You Didn't Know About the Mona Lisa」截圖。"]],
+ "2024-1.3":[["images/2024/1.3.webp", "In Hong Kong, the Cultural Centre", 399, 285, "right", "尖沙咀香港文化中心外觀照片（從維多利亞港方向拍攝）。"]],
+ "2024-2.2":[["images/2024/2.2.webp", "The vehicle has a see-through top", 459, 372, "right", "概念雙層無人駕駛電車「Island」剖面設計圖，標示「See-through top」、「Wooden counters」及「Benches」。"]],
+ "2024-3.3":[["images/2024/3.3-a.webp", "On Woosung Street in Jordan,", 234, 321, "left", "油麻地吳松街「Blue Fridge Project」社區雪櫃照片。"], ["images/2024/3.3-b.webp", "Food Angel is a food assistance programme", 357, 246, "right", "「惜食堂 Food Angel」食物援助計劃派發熱飯餐照片。"]],
+ "2024-5.1":[["images/2024/5.1.webp", "Stars Academy is a reality show", 396, 549, "right", "《聲夢傳奇 STARS ACADEMY》節目宣傳海報。"]],
+ "2024-6.1":[["images/2024/6.1-a.webp", "But does it matter? Some people think so.", 375, 219, "left", "英文藝術字「hello」手寫練習對比圖。"], ["images/2024/6.1-b.webp", "Then there are the more subjective arguments", 258, 342, "right", "中文毛筆書法「愛是蜜、生命是花」作品照片。"]],
+ "2024-7.1":[["images/2024/7.1-a.webp", "The Hong Kong Science Museum features", 339, 234, "left", "香港科學館展覽設施照片。"], ["images/2024/7.1-b.webp", "Tai Kwun comprises 16 revitalised heritage buildings,", 348, 231, "right", "大館歷史建築群庭院照片。"], ["images/2024/7.1-c.webp", "Mai Po Nature Reserve in Yuen Long", 360, 168, "left", "米埔自然保護區濕地風景照片。"]],
+ "2024-7.2":[["images/2024/7.2.webp", "The sleeping pods are a special type of chair", 513, 390, "right", "室內擺放的流線型午睡艙（sleeping pods）照片。"]],
+ "2024-7.3":[["images/2024/7.3.webp", "The Cross Harbour Race is a popular Hong Kong", 813, 213, "block", "渡海泳吉祥物設計比賽三個候選卡通角色插畫。"]],
+ "2024-8.1":[["images/2024/8.1.webp", "His creation 60 years ago this August", 405, 309, "right", "兩杯合味道杯麵照片，分別為 BIG 海鮮味（SEAFOOD）及咖哩味（CURRY）。"]],
+ "2024-8.3":[["images/2024/8.3.webp", "Shopping on social media allows users", 468, 588, "right", "社交媒體購物介面截圖，顯示兩款波鞋商品與「Shop now」按鈕。"]],
+ "2023-1.2":[["images/2023/1.2.webp", "While this is good news for movie streaming services,", 423, 321, "right", "電影院（MOVIE MOVIE）入口外觀照片。"]],
+ "2023-2.1":[["images/2023/2.1.webp", "Associate professor Kristen Knutson", 390, 351, "right", "插圖「Early Birds VS. Night Owls」，左邊白天小鳥，右邊黑夜貓頭鷹。"]],
+ "2023-2.3":[["images/2023/2.3-a.webp", "Scenic flights take off from the roof", 315, 264, "left", "直升機飛越香港高樓照片。"], ["images/2023/2.3-b.webp", "If hanging off rocks and flying over the water", 228, 240, "right", "一名女子進行高空滑索（zip-lining）的照片。"]],
+ "2023-3.2":[["images/2023/3.2.webp", "During the entire cleaning time,", 477, 345, "right", "日本學生在走廊集體清潔（soji）的照片。"]],
+ "2023-3.3":[["images/2023/3.3.webp", "\"I was suffering from depression,", 516, 300, "right", "長者在園藝治療中打理植物的照片。"]],
+ "2023-5.2":[["images/2023/5.2.webp", "For decades, when newspapers dominated", 504, 369, "right", "Carousell 三位創辦人站在品牌標誌前的合照。"]],
+ "2023-5.3":[["images/2023/5.3.webp", "From this month onwards, we are offering", 453, 306, "right", "一名女子在家中透過筆記型電腦進行線上瑜伽課的照片。"]],
+ "2023-6.1":[["images/2023/6.1-a.webp", "The Super Bowl is the championship game", 354, 351, "right", "Doritos 超級碗廣告截圖，一名穿牛仔裝的小孩騎在大狗背上。"], ["images/2023/6.1-b.webp", "The winning ad showed how Super Bowl", 480, 342, "left", "Doritos 超級碗廣告另一個畫面，小孩用繩套住零食袋。"]],
+ "2023-6.3":[["images/2023/6.3-a.webp", "Brother Plainview is an alternative rock band", 348, 228, "block", "Brother Plainview 搖滾樂隊表演合照。"], ["images/2023/6.3-b.webp", "Vivek is a Hong Kong stand-up comedian", 285, 228, "block", "棟篤笑藝人 Vivek Mahbubani 舞台演出照片。"], ["images/2023/6.3-c.webp", "Kwok's Lion Dance group performs", 339, 231, "block", "郭氏醒獅團發光舞獅表演照片。"]],
+ "2023-7.1":[["images/2023/7.1.webp", "Psychologist Robert Levine analysed", 504, 324, "right", "辦公室忙碌緊張氣氛的插畫，老闆生氣指著下降的圖表，員工四處奔走。"]],
+ "2023-8.3":[["images/2023/8.3.webp", "Day One: 18th November,", 453, 348, "left", "維多利亞港夜景下的戶外音樂會海報「MUSIC ON THE HARBOURSIDE, NOV 18–20 @ WEST KOWLOON」。"]],
+ "2019-1.2":[["images/2019/1.2.webp", "1. Creative: Some photographers", 468, 321, "right", "兩張新人婚紗照示例。"]],
+ "2019-1.3":[["images/2019/1.3.webp", "Scammers create false IDs", 426, 252, "right", "「TOP ONLINE SCAMS」網上詐騙警示圖示。"]],
+ "2019-2.2":[["images/2019/2.2.webp", "Are your children always on their phones", 234, 234, "left", "Apple Screen Time Control 沙漏圖示。"]],
+ "2019-4.1":[["images/2019/4.1.webp", "I disagree with Peter Lok's logic", 348, 240, "right", "升降機內「關門」按鈕特寫照片。"]],
+ "2019-6.3":[["images/2019/6.3.webp", "The next time you are standing at the top", 435, 339, "left", "一名男子在懸崖邊自拍的剪影照片。"]],
+ "2019-7.2":[["images/2019/7.2-a.webp", "E-payment is becoming ever more popular", 318, 219, "left", "傳統紙質利是封照片。"], ["images/2019/7.2-b.webp", "Although technology definitely enhances", 321, 216, "right", "手機電子利是介面照片。"]],
+ "2019-7.3":[["images/2019/7.3.webp", "Announcing the report, Leslie Tang", 819, 318, "block", "「Table 1 Gini co-efficient for five countries and regions」堅尼系數柱狀圖。"]],
+ "2019-8.1":[["images/2019/8.1.webp", "Co-living is the latest trend", 330, 435, "left", "共居住宅大廈外觀照片。"]],
+ "2019-8.2":[["images/2019/8.2.webp", "We all know that Hong Kong has a housing crisis,", 438, 297, "left", "無家者在快餐店內過夜睡覺的照片。"]],
+ "2018-6.1":[["images/2018/6.1.webp", "Police were informed after his photos", 489, 318, "right", "警員在機場外展示檢獲無人機的照片。"]],
+ "2018-7.1":[["images/2018/7.1.webp", "Taking a gong bath is easy.", 471, 297, "right", "銅鑼浴（gong bath）聲音療癒活動照片。"]],
+ "2018-8.2":[["images/2018/8.2.webp", "All is needed is a QR code,", 267, 264, "left", "流動支付二維碼（QR code）掃描示範圖。"]],
+ "2018-8.3":[["images/2018/8.3.webp", "Some of you guys probably know", 513, 384, "left", "城市高樓大廈背景前的一片城市農圃照片。"]],
+ "2017-3.3":[["images/2017/3.3.webp", "Car companies and governments have been making advances", 723, 441, "right", "「Road Accidents per 1,000 vehicles」香港交通意外數字下降橫條圖。"]],
+ "2017-6.2":[["images/2017/6.2.webp", "The goal of the study", 651, 420, "right", "「Average improvement in test scores for online gamers」成績提升橫條圖。"]],
+ "2017-6.3":[["images/2017/6.3-a.webp", "Work on a sailing boat in the Whitsundays", 342, 225, "right", "在澳洲聖靈群島駕駛帆船出海的照片。"], ["images/2017/6.3-b.webp", "Farm Hand: There are few things", 324, 219, "left", "澳洲牧場騎馬放牧工作照片。"], ["images/2017/6.3-c.webp", "Fruit Picking: Picking fruit is a sweet way", 339, 177, "right", "在果園採摘新鮮水果的照片。"]],
+ "2017-7.2":[["images/2017/7.2-a.webp", "1. Victoria Harbour,", 381, 240, "left", "維多利亞港與中環海濱天際線照片。"], ["images/2017/7.2-b.webp", "2. Hong Kong's Geopark,", 381, 237, "right", "香港地質公園火山岩柱海蝕景觀照片。"], ["images/2017/7.2-c.webp", "3. This mind-boggling image", 381, 261, "left", "仰視香港高聳密集住宅大廈群（天井式對稱構圖）。"], ["images/2017/7.2-d.webp", "4. One of Hong Kong's heritage attractions,", 423, 213, "right", "志蓮淨苑傳統唐代木構建築與荷花池照片。"], ["images/2017/7.2-e.webp", "5. Po Lin Monastery,", 420, 213, "left", "大嶼山寶蓮禪寺天壇大佛照片。"], ["images/2017/7.2-f.webp", "6. Always in motion,", 342, 213, "right", "香港街道霓虹招牌與電車夜景拼貼照片。"]],
+ "2016-1.2":[["images/2016/1.2-a.webp", "Hong Kong apartments are well-known", 390, 264, "right", "Spacebox 儲物箱與收納物品示意圖。"], ["images/2016/1.2-b.webp", "With the click of a button,", 174, 234, "left", "Spacebox 上門收送貨車照片。"]],
+ "2016-2.2":[["images/2016/2.2.webp", "In 2015 self-taught street artist Bao Ho", 534, 336, "right", "街頭藝術家 Bao Ho 站在壁畫前的照片。"]],
+ "2016-3.3":[["images/2016/3.3.webp", "On a Sunday in May, a wild boar", 228, 174, "right", "香港野豬在郊野出現的照片。"]],
+ "2016-5.1":[["images/2016/5.1.webp", "Buskers, or street musicians,", 381, 306, "right", "街頭音樂人在人群圍觀下彈結他演唱的照片。"]],
+ "2016-6.3":[["images/2016/6.3.webp", "Adding to that list is the Great British Teddy Bear,", 267, 429, "right", "身穿英國警服的泰迪熊公仔照片。"]],
+ "2016-9.1":[["images/2016/9.1.webp", "The short story vending machines deliver", 399, 267, "left", "法國街頭短篇故事自動販賣機照片。"]],
+ "2016-9.3":[["images/2016/9.3-a.webp", "There's a \"culture of walking and texting\"", 423, 246, "left", "印有「TEXT WALKING LANE」的行人地面標誌照片。"], ["images/2016/9.3-b.webp", "National Geographic Museum drew similar lanes", 453, 354, "right", "大學校園內設於樓梯旁的低頭族專用通道照片。"]],
+ "2015-1.1":[["images/2015/1.1-a.webp", "Ever dreamed of taking hands-free selfies?", 465, 120, "right", "Selfie Shutter 藍牙遙控自拍器與手機支架照片。"], ["images/2015/1.1-b.webp", "If you're looking to take group shots", 225, 213, "left", "伸縮自拍棍（Selfie Stick）照片。"], ["images/2015/1.1-c.webp", "The N1 Mini (HK$4,000)", 315, 207, "right", "配備旋轉鏡頭的 N1 Mini 智能手機照片。"]],
+ "2015-2.3":[["images/2015/2.3.webp", "Alyssa Carson, a 13-year-old girl", 342, 255, "right", "穿著太空衣並手持頭盔的 Alyssa Carson 照片。"]],
+ "2015-3.3":[["images/2015/3.3.webp", "The 'Endless City' project would see a giant 300m", 234, 594, "right", "300 米高空「無盡之城（Endless City）」摩天大樓剖面設計圖。"]],
+ "2015-4.3":[["images/2015/4.3.webp", "From December 2013 to January 2014,", 324, 219, "right", "城大南極考察隊在雪地手持校旗的合照。"]],
+ "2015-6.2":[["images/2015/6.2-a.webp", "old tyres → Chair", 174, 204, "left", "用舊輪胎升級再造而成的座椅照片。"], ["images/2015/6.2-b.webp", "old t-shirts → Cat tent", 306, 279, "right", "用舊 T 恤升級再造而成的貓咪帳篷照片。"], ["images/2015/6.2-c.webp", "old books → Book lamp stand", 213, 288, "left", "用舊書本升級再造而成的檯燈座照片。"]],
+ "2015-6.3":[["images/2015/6.3.webp", "A recent survey has shown", 258, 147, "right", "女學生在實驗室進行科學實驗的照片。"]],
+ "2015-7.1":[["images/2015/7.1.webp", "Take a cane and follow your blind guide", 375, 252, "right", "黑暗中對話體驗館活動照片。"]],
+ "2015-9.2":[["images/2015/9.2.webp", "Many people know when they've been sitting", 219, 336, "right", "站立式書桌（standing desk）使用姿勢示意圖。"]],
+ "2014-1.2":[["images/2014/1.2.webp", "The Airport Ambassadors' duties include:", 267, 219, "right", "香港國際機場大使協助旅客的照片。"]],
+ "2014-2.1":[["images/2014/2.1.webp", "\"We take pictures of things that are important", 504, 384, "right", "三名年輕人在餐廳座位用手機拍攝食物的照片。"]],
+ "2014-2.2":[["images/2014/2.2.webp", "Street culture - seen in the likes of", 483, 297, "right", "一名年輕人在廣場跳街舞（breakdance）而旁人圍觀的照片。"]],
+ "2014-2.3":[["images/2014/2.3.webp", "Switzerland is home to one of the world's", 357, 240, "right", "瑞士阿爾卑斯山區與湖泊風景照片。"]],
+ "2014-3.3":[["images/2014/3.3.webp", "The government is going ahead", 333, 306, "right", "中環海濱摩天輪與維港高樓景觀照片。"]],
+ "2014-4.2":[["images/2014/4.2.webp", "Using coupons has become very popular", 438, 201, "right", "一疊超市優惠券（coupons）照片。"]],
+ "2014-6.2":[["images/2014/6.2.webp", "Save up to 60% with e-textbooks.", 303, 177, "right", "平板電腦顯示電子課本頁面的照片。"]],
+ "2014-8.1":[["images/2014/8.1-a.webp", "If you thought that only the Americans", 309, 237, "left", "巨型日式料理（大盛 ohmori）照片 1。"], ["images/2014/8.1-b.webp", "One of Japan's largest web forums", 285, 237, "right", "巨型日式料理（大盛 ohmori）照片 2。"], ["images/2014/8.1-c.webp", "Many restaurants are now cashing in", 612, 249, "left", "巨型日式料理（大盛 ohmori）照片 3 及 4。"]],
+ "2013-2.3":[["images/2013/2.3-a.webp", "Duck eggs are buried in clay,", 207, 186, "block", "皮蛋（Thousand-year-old eggs）照片。"], ["images/2013/2.3-b.webp", "These wrinkled, claw-like chicken feet", 315, 270, "block", "鳳爪（Chicken feet）照片。"], ["images/2013/2.3-c.webp", "You'd think sea slugs", 216, 222, "block", "海參（Sea slugs）照片。"], ["images/2013/2.3-d.webp", "Turtles are boiled for up to twelve hours,", 264, 147, "block", "龜苓膏（Turtle jelly）照片。"]],
+ "2013-6.1":[["images/2013/6.1.webp", "The future is now. Robots to clean,", 270, 270, "right", "家用機械人使用吸塵機的插畫。"]],
+ "2013-9.1":[["images/2013/9.1-a.webp", "Hong Kong street markets are a feast", 438, 300, "right", "設計師 Douglas Young 與街市紅燈罩設計展品合照。"], ["images/2013/9.1-b.webp", "Young's exhibition uses some of his designs", 285, 246, "left", "以傳統紅色街市燈罩為靈感的 UFO 造型燈飾。"]],
+ "2013-9.3":[["images/2013/9.3.webp", "Paolo is a normal 13-year-old", 180, 285, "right", "《Hero on a Bicycle》英文小說封面。"]],
+ "2013-10.1":[["images/2013/10.1-a.webp", "Too much work to do around the house?", 402, 318, "block", "嬰兒拖把爬行衣（The Baby Mop）照片。"], ["images/2013/10.1-b.webp", "Nice and simple - attach the mini-fan", 357, 336, "block", "筷子吹麵風扇（Chopstick Noodle Cooler）照片。"], ["images/2013/10.1-c.webp", "Getting wet because of a small umbrella", 243, 369, "block", "全身防護雨傘（Full Body Umbrella）照片。"]],
+ "2012-1.3":[["images/2012/1.3.webp", "Japanese manga (comics) are becoming more popular", 390, 525, "right", "三名穿著動漫服裝的角色扮演者（cosplayers）在戶外合照。"]],
+ "2012-2.2":[["images/2012/2.2-a.webp", "A 23cm-tall white bunny with a Hello Kitty-type face", 336, 396, "left", "白色兔子造型智能家居機械人 Karotz 照片。"], ["images/2012/2.2-b.webp", "This device allows you to put your personal files online", 393, 300, "left", "個人網絡儲存裝置 Pogoplug 照片。"]],
+ "2012-3.3":[["images/2012/3.3-a.webp", "One-day sushi workshop taught by executive Sushi Chef,", 285, 180, "right", "壽司師傅製作壽司卷照片。"], ["images/2012/3.3-b.webp", "Japanese food is renowned for its elegant presentation.", 312, 213, "right", "日式造型便當與食物擺盤藝術照片。"], ["images/2012/3.3-c.webp", "The sushi conveyor belt is far from monotonous", 288, 195, "right", "迴轉壽司店內迴轉帶與壽司碟照片。"]],
+ "2012pp-1.1":[["images/2012pp/1.1.webp", "I think that today's teenagers have a very casual attitude", 162, 162, "right", "藍色「BUY」購物按鈕圖示。"]],
+ "2012pp-1.2":[["images/2012pp/1.2.webp", "Do you have a...", 96, 108, "right", "音符圖示。"]],
+ "2012pp-1.3":[["images/2012pp/1.3.webp", "An American who claims that he was taken away by aliens", 162, 162, "right", "飛碟（UFO）彩色插畫圖示。"]]
 };
 function placePaperPhoto(q){
  const items=paperPhotos[q.id];
  if(!items)return;
  const captions=$$('.papertext > p.caption').filter(p=>/^\[Images?:[\s\S]*\]$/i.test(p.textContent.trim()));
+ const tdCaps=$$('.papertext table td').filter(td=>/^\[Images?:[\s\S]*\]$/i.test(td.textContent.trim()));
  const normTxt=s=>s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/\s+/g,' ').trim();
  const ps=$$('.papertext > p').filter(p=>!p.classList.contains('caption')&&!p.classList.contains('heading'));
+ const tds=$$('.papertext table td');
+ tdCaps.forEach(td=>{td.dataset.origCap=td.textContent;td.textContent=''});
  items.forEach(([file,start,width,height,side,altText],idx)=>{
-  const paragraph=ps.find(p=>normTxt(p.textContent).startsWith(normTxt(start)));
-  if(!paragraph)return;
+  const nStart=normTxt(start);
+  const paragraph=ps.find(p=>normTxt(p.textContent).startsWith(nStart));
+  const td=!paragraph?tds.find(c=>normTxt(c.textContent).startsWith(nStart)):null;
+  if(!paragraph&&!td)return;
   const cap=captions[idx]||null;
   const img=new Image(width,height);
-  img.className='paper-photo'+(side==='left'?' left':'')+(items.length>1?' clear':'');
+  img.className='paper-photo'+(side==='left'?' left':side==='block'?' block':'')+(items.length>1?' clear':'');
   img.alt=altText||(cap?cap.textContent.replace(/^\[Images?:\s*|\]$/gi,''):'').trim();
   img.lang='zh-HK';
   img.decoding='async';
@@ -278,7 +356,8 @@ function placePaperPhoto(q){
   };
   img.src=file;
   if(cap)cap.remove();
-  paragraph.before(img);
+  if(paragraph)paragraph.before(img);
+  else td.prepend(img);
  });
 }
 function renderTab(){

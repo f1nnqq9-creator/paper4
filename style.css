@@ -446,7 +446,7 @@ footer.wrap{font-size:11px;gap:14px;margin-top:42px;flex-wrap:wrap}.trail{font-s
 }
 .partAHead{margin-bottom:14px}
 .partAHead h2{margin:0}
-.zh-line{font:400 15px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang HK","Microsoft JhengHei",Arial,sans-serif;color:var(--muted);margin:-6px 0 18px;padding-left:12px;border-left:2px solid var(--edge)}
+.zh-line{font:400 15px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang HK","Microsoft JhengHei",Arial,sans-serif;color:var(--muted);margin:-6px 0 18px;padding-left:12px;border-left:2px solid var(--edge);overflow-x:auto}
 .zh-line p{margin:0}
 .zh-line .zh-caption{font-size:13px;color:var(--faint)}
 .zh-line .zh-bullet{position:relative;padding-left:16px}
@@ -459,6 +459,9 @@ footer.wrap{font-size:11px;gap:14px;margin-top:42px;flex-wrap:wrap}.trail{font-s
 .papertext .paper-photo{display:block;float:right;width:35%;max-width:270px;height:auto;margin:6px 0 12px 22px;border-radius:6px;break-inside:avoid}
 .papertext .paper-photo.left{float:left;margin:6px 22px 12px 0}
 .papertext .paper-photo.clear{clear:both}
+.papertext .paper-photo.block{float:none;width:100%;max-width:460px;margin:14px auto}
+.papertext td .paper-photo.block{max-width:220px;margin:0 auto 10px}
+.papertext td .paper-photo.left,.papertext td .paper-photo{max-width:130px}
 .papertext .prompt{clear:both}
 @media screen and (max-width:560px){
  .papertext .paper-photo,.papertext .paper-photo.left{float:none;width:100%;max-width:310px;margin:18px auto}
