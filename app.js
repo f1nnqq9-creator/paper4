@@ -169,7 +169,7 @@ function jumpToPart(id){
 function aboutPage(){
  main.innerHTML=banner('資料來源與使用說明','HKDSE English Language · Paper 4 Speaking','ABOUT')+
  `<div class="reading copy"><h2>試題範圍</h2><p>2012 至 2019 年及 2023 至 2026 年共 ${total-3} 套，另有 2012 PP 三套練習卷。根據所提供的考評報告，2020 至 2022 年口試取消。</p>
- <p>英文題文保留原有用字及缺字註記。2026 年有配圖的題目附上試卷原圖，其餘年份保留文字圖說。2024 年 1.2 及 7.3 有原檔註解。Part A 題目頁另設「中文逐行對照」按鍵，可一鍵顯示或隱藏對應的繁體中文翻譯。</p>
+ <p>英文題文保留原有用字及缺字註記。2025 及 2026 年有配圖的題目附上試卷原圖，其餘年份保留文字圖說。2024 年 1.2 及 7.3 有原檔註解。Part A 題目頁另設「中文逐行對照」按鍵，可一鍵顯示或隱藏對應的繁體中文翻譯。</p>
  <h2>怎樣練習</h2><p>可搜尋英文材料、個人回應題、中文主題詞或「2026 1.1」。隨機抽題只會從目前的篩選結果中抽取。每套試題歸入一個主題和一個子題，題型按主要討論任務歸類。分類練習的橫條以收錄最多的類別為基準。</p>
  <p>先用 10 分鐘閱讀材料和記關鍵字，再進行 8 分鐘小組討論（三人組用 6 分鐘）。在 Part B 可隨機抽一道問題，練習最多一分鐘的個人回應。可在「練習提示」查看建議；選取個人回應題會顯示相應的練習框架。時間分段僅供練習參考。</p>
  <p>在「練習提示」打開思路圖，依次審題、提出觀點、回應追問和試講。示範句可以改寫後存進<a href="#studio" class="link">武器庫</a>。按口試場景選實戰戰術，按題目找詞彙，或到<a class="link" href="#studio/library">素材庫</a>搜尋完整分類。在「我的句庫」列印或另存 PDF。下載備份可將句庫帶到另一部裝置或另一個網址，匯入時會合併相同內容。</p>
@@ -233,27 +233,53 @@ function bilingualPartA(q){
 }
 // Place each scan beside its original paragraph after aligning bilingual text.
 const paperPhotos={
- '2026-1.1':['Two years ago,',454,264],
- '2026-2.1':['The matcha revolution',387,260],
- '2026-5.3':['A desk in the co-working space',554,353]
+ '2026-1.1':[['images/2026/1.1.webp','Two years ago,',454,264,'right','']],
+ '2026-2.1':[['images/2026/2.1.webp','The matcha revolution',387,260,'right','']],
+ '2026-5.3':[['images/2026/5.3.webp','A desk in the co-working space',554,353,'right','']],
+ '2025-1.1':[['images/2025/1.1.webp','How many years must a fencer train',567,379,'left','兩名劍擊運動員在比賽中交鋒的照片（右側選手褲腿印有「ITA」字樣）。']],
+ '2025-1.3':[['images/2025/1.3.webp','During the 1990s, as personal computers',550,310,'right','桌面電腦與智能手機對比圖示（PC vs Smartphone）。']],
+ '2025-2.1':[['images/2025/2.1.webp','Many will have noted the growing trend',549,443,'right','滿載日用品及食品的超市購物車在貨架通道推行的照片。']],
+ '2025-4.1':[['images/2025/4.1.webp','The story follows an ordinary 10-year-old girl,',601,297,'left','動畫電影《千與千尋》劇照，顯示無臉男、千尋及白龍。']],
+ '2025-4.3':[['images/2025/4.3.webp','Inclusion is an important principle of Scouting.',551,414,'right','一群童軍在樹林營地帳篷前席地圍坐進行活動的照片。']],
+ '2025-5.1':[['images/2025/5.1.webp','Scaffolders perched on bamboo frames',531,360,'right','搭棚工人在高樓外圍及「押」字招牌旁的竹棚上工作。']],
+ '2025-6.1':[['images/2025/6.1.webp','Redress, an NGO promoting sustainability',562,319,'left','二手服裝快閃店內顧客選購衣物及陳列展示的照片。']],
+ '2025-6.3':[
+  ['images/2025/6.3-a.webp','Swim with turtles in Australia',513,332,'left','潛水員在海中與海龜一同游泳的照片。'],
+  ['images/2025/6.3-b.webp','Visit a volcanic cave in Iceland',345,480,'right','探險者垂降進入冰島火山洞穴的照片。'],
+  ['images/2025/6.3-c.webp','See the starry night in Morocco',440,400,'left','摩洛哥沙漠夜空中閃耀的繁星與銀河照片。']
+ ],
+ '2025-7.1':[['images/2025/7.1.webp','Thousands have taken up urban beekeeping',520,280,'right','養蜂人在城市高樓天台穿著防護裝備檢查蜂箱的照片。']],
+ '2025-7.2':[['images/2025/7.2.webp','These are words that are shown on the bottom',487,409,'right','電影截圖，畫面下方顯示英文字幕「I don\'t know, but whoever he is, he\'s richer than he was」。']],
+ '2025-8.1':[['images/2025/8.1.webp','Carrying three lenses, two cameras',369,545,'left','堅尼地城海旁街道景觀照片，可見雙層巴士、商店招牌及維多利亞港與對岸山景。']],
+ '2025-8.2':[
+  ['images/2025/8.2-a.webp','In 1985, a little Italian plumber',504,432,'left','經典電子遊戲《Super Mario Bros》第一關（WORLD 1-1）遊戲畫面截圖。'],
+  ['images/2025/8.2-b.webp','At the time, video games were usually created',392,473,'right','跳躍中的瑪利歐（Mario）立體人物插畫。']
+ ]
 };
 function placePaperPhoto(q){
- const photo=paperPhotos[q.id];
- if(!photo)return;
- const [start,width,height]=photo;
- const caption=$('.papertext > p.caption');
- const paragraph=$$('.papertext > p').find(p=>p.textContent.trim().startsWith(start));
- if(!caption||!paragraph)return;
- const img=new Image(width,height);
- img.className='paper-photo';
- img.alt=caption.textContent.replace(/^\[Image:\s*|\]$/g,'').trim();
- img.lang='zh-HK';
- img.decoding='async';
- img.loading='lazy';
- img.onerror=()=>img.replaceWith(caption);
- img.src=`images/${q.year}/${q.no}.webp`;
- caption.remove();
- paragraph.before(img);
+ const items=paperPhotos[q.id];
+ if(!items)return;
+ const captions=$$('.papertext > p.caption').filter(p=>/^\[Images?:[\s\S]*\]$/i.test(p.textContent.trim()));
+ const normTxt=s=>s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/\s+/g,' ').trim();
+ const ps=$$('.papertext > p').filter(p=>!p.classList.contains('caption')&&!p.classList.contains('heading'));
+ items.forEach(([file,start,width,height,side,altText],idx)=>{
+  const paragraph=ps.find(p=>normTxt(p.textContent).startsWith(normTxt(start)));
+  if(!paragraph)return;
+  const cap=captions[idx]||null;
+  const img=new Image(width,height);
+  img.className='paper-photo'+(side==='left'?' left':'')+(items.length>1?' clear':'');
+  img.alt=altText||(cap?cap.textContent.replace(/^\[Images?:\s*|\]$/gi,''):'').trim();
+  img.lang='zh-HK';
+  img.decoding='async';
+  img.loading='lazy';
+  img.onerror=()=>{
+   if(cap)img.replaceWith(cap);
+   else{const p=document.createElement('p');p.className='caption';p.textContent=`[Image: ${img.alt}]`;img.replaceWith(p)}
+  };
+  img.src=file;
+  if(cap)cap.remove();
+  paragraph.before(img);
+ });
 }
 function renderTab(){
  const q=current,t=topics[q.topic], [kind,tip,line]=TASKS[q.task];

@@ -1,10 +1,13 @@
 'use strict';
 // Only public, read-only assets are eligible. The phrase book never leaves local storage.
-const prefix='paper4-public-', cacheName=prefix+'photos1';
+const prefix='paper4-public-', cacheName=prefix+'photos2';
 const base=self.registration.scope;
-const assets=['./','style.css?v=photos1','bank.js?v=photos1','app.js?v=photos1','lessons.js?v=photos1','expressions.js','answers.js','translations.js?v=photos1','workshop.js?v=photos1','reports.js','notes.js','mark.svg','harbour.svg','site.webmanifest','app-192.png','app-512.png'];
+const assets=['./','style.css?v=photos2','bank.js?v=photos2','app.js?v=photos2','lessons.js?v=photos2','expressions.js','answers.js','translations.js?v=photos2','workshop.js?v=photos2','reports.js','notes.js','mark.svg','harbour.svg','site.webmanifest','app-192.png','app-512.png'];
 // Cache paper photos on first use only. Keep them out of the install download.
-const photos=['1.1','2.1','5.3'].map(n=>'images/2026/'+n+'.webp');
+const photos=[
+ ...['1.1','2.1','5.3'].map(n=>'images/2026/'+n+'.webp'),
+ ...['1.1','1.3','2.1','4.1','4.3','5.1','6.1','6.3-a','6.3-b','6.3-c','7.1','7.2','8.1','8.2-a','8.2-b'].map(n=>'images/2025/'+n+'.webp')
+];
 const files=new Set([...assets,...photos].map(path=>new URL(path,base).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
