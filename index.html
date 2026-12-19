@@ -39,4 +39,21 @@
 <dialog id="workbox" aria-labelledby="boxTitle"></dialog>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
 <div id="printDeck"></div>
+<!-- Cloudflare Web Analytics: one public site ID per production host. -->
+<script type="module">
+const sites = new Map([
+  ['dse-paper4.pages.dev', '18b3a97e125346d79760cb6851435167'],
+  ['f1nnqq9-creator.github.io', 'b0efdef114d244ed8370b64219c3ce40'],
+  ['dse-paper4.netlify.app', '388ee09cd186409a804cb275173ca2e4']
+]);
+const token = sites.get(location.hostname);
+const src = 'https://static.cloudflareinsights.com/beacon.min.js';
+if (token && !document.querySelector(`script[data-cf-beacon], script[src^="${src}"]`)) {
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = src;
+  beacon.dataset.cfBeacon = JSON.stringify({token});
+  document.body.append(beacon);
+}
+</script>
 </body></html>
