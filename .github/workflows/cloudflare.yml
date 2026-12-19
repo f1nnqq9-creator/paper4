@@ -1,0 +1,47 @@
+name: Deploy Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dse-paper4-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'f1nnqq9-creator/paper4' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Check and package static files
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          test ! -e _worker.js
+          for file in *.js; do node --check "$file"; done
+          cp index.html *.js *.css *.png *.svg site.webmanifest "$RUNNER_TEMP/site/"
+          find images facsimile -type f -name '*.webp' -exec cp --parents -t "$RUNNER_TEMP/site/" {} +
+          test -s "$RUNNER_TEMP/site/bank.js"
+          test -s "$RUNNER_TEMP/site/app.js"
+          npm install --prefix "$RUNNER_TEMP/cli" --no-fund --no-audit wrangler@4.176.0
+      - name: Publish dse-paper4.pages.dev
+        working-directory: ${{ runner.temp }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          ./cli/node_modules/.bin/wrangler pages deploy site \
+            --project-name dse-paper4 --branch main --commit-hash "$GITHUB_SHA" \
+            --commit-message "Deploy main $GITHUB_SHA"
