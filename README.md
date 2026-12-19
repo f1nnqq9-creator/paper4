@@ -4,6 +4,30 @@
 
 收錄 2012–2019、2023–2026 年 306 套試題及 2012 PP 三套練習卷，每套有小組討論材料、任務及八道個人回應題。所附報告記載 2020 至 2022 年口試取消。
 
+## License & Commercial Use
+
+© 2026 [f1nnqq9-creator](https://github.com/f1nnqq9-creator) · [程式碼授權 / Code license](LICENSE) · [內容授權 / Content license](LICENSE-CONTENT.md)
+
+| 適用範圍 / Scope | 授權 / License |
+| --- | --- |
+| 程式碼、互動與排版邏輯 / Code, interaction and layout logic | [GNU AGPL v3 or later](LICENSE) (`AGPL-3.0-or-later`) |
+| 作者原創筆記、題解與範文 / Original notes, explanations and model answers | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) · 署名、非商業性使用 |
+| 第三方試題、考評報告、圖片及引文 / Third-party papers, reports, images and excerpts | 原權利人保留權利，兩項授權均不涵蓋 / Rights remain with their owners. Neither license applies. |
+
+**網絡服務 / Network use**
+
+如你修改本專案程式並提供網絡服務，須在顯眼位置向所有透過網絡與該版本互動的使用者，提供免費取得該版本完整對應源碼的途徑，並遵守 AGPL 其他條款。詳見 [AGPL 第 13 條](LICENSE#L540)。
+
+If you modify the program and run it as a network service, you must prominently offer every user who interacts with that version over the network free access to its complete Corresponding Source. All other applicable AGPL terms also apply. See [section 13](LICENSE#L540).
+
+**商業授權 / Dual licensing**
+
+遵守 AGPL 即可商業使用程式碼。若補習社、機構或付費平台希望以閉源方式使用程式碼，或需要豁免 AGPL 義務，請先聯絡作者洽談商業授權。商業使用原創教材須另獲許可，程式碼授權不涵蓋教材。
+
+Commercial use of the code is permitted under the AGPL. For closed-source use, including on a paid tutoring platform, or for an exception to AGPL obligations, contact the author to arrange a separate commercial license. Commercial use of original learning materials requires separate permission.
+
+**商業授權聯絡方式 / Commercial licensing contact**　`[你的邮箱或联系方式]`（待填 / To be added）
+
 ## 練習方法
 
 1. 選一個子題，如「人工智能與自動化」。比較不同年份的無人商店、自動駕駛和餐飲機械人，試試哪些論點能跨題使用。

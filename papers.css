@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 f1nnqq9-creator. Licensed under AGPL-3.0.
+     SPDX-License-Identifier: AGPL-3.0-or-later */
 /* Print settings */
 .qnav .paper-open{width:auto;padding:0 10px;gap:6px;font-size:13px;color:var(--ink2);margin-right:6px}
 #paperOptions{text-align:left;width:min(438px,94vw);padding:25px;max-height:92dvh;overscroll-behavior:contain}

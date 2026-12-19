@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 f1nnqq9-creator. Licensed under AGPL-3.0.
+     SPDX-License-Identifier: AGPL-3.0-or-later */
 "use strict";
 const studio=(()=>{
  const {cards,guides}=LESSONS, key='paper4.workshop.1';

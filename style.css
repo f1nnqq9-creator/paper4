@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 f1nnqq9-creator. Licensed under AGPL-3.0.
+     SPDX-License-Identifier: AGPL-3.0-or-later */
 *{box-sizing:border-box}
 html{touch-action:manipulation}
 :root{--bg:#fff;--ink:#172033;--ink2:#303b50;--muted:#637087;--faint:#8691a5;--line:#e6eaf1;--edge:#d9dfe9;--tint:#f7f9fc;--blue:#305bf3;--pale:#edf3ff;--solid:#305bf3;--hover:#2249d7;--radius:11px;color-scheme:light}
